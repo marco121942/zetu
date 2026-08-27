@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZATU - Escuela de belleza | Líderes en Educación Creativa</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',   
+                            100: '#ede9fe',  
+                            200: '#ddd6fe',  
+                            500: '#7c3aed',  // Toulouse Royal Purple
+                            600: '#6d28d9',  
+                            900: '#0b0816',  
+                            950: '#06030c',  
+                            pink: '#db2777', // Toulouse Cherry Pink
+                            pinkHover: '#be185d' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Infinite Marquee Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 20s linear infinite;
+        }
+
+        /* Comparison Slider */
+        .ba-slider { position: relative; overflow: hidden; }
+        .ba-before { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        .ba-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: #db2777; cursor: ew-resize; z-index: 30; }
+        .ba-handle-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; border-radius: 50%; background: #ffffff;
+            border: 3px solid #7c3aed; color: #0b0816; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2); font-size: 10px;
+        }
+        
+        /* Pulse Animation for Slider Handle */
+        .ba-handle-pulse {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 54px; height: 54px; border-radius: 50%; border: 2.5px solid rgba(219, 39, 119, 0.4);
+            animation: pulse-ring 2s infinite ease-in-out; pointer-events: none; z-index: 25;
+        }
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+        }
+
+        /* Outline Text (Toulouse signature text) */
+        .outline-text {
+            -webkit-text-stroke: 1.5px #7c3aed;
+            color: transparent;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- Infinite Promotional Marquee Banner (Bright TLS Ribbon) -->
+    <div class="bg-brand-500 text-white py-2.5 z-50 relative border-b-2 border-slate-950 overflow-hidden select-none font-sans text-xs">
+        <div class="animate-marquee whitespace-nowrap flex gap-12 font-black tracking-widest uppercase">
+            <span>✦ 50% de Descuento en tu primera cuota ✦ Cupón activo: ZATU2026 ✦ Licenciado por MINEDU R.M. N° 124-2026-MINEDU ✦ Matrícula totalmente Exonerada esta semana ✦ Clases prácticas presenciales en Huancayo ✦</span>
+            <span>✦ 50% de Descuento en tu primera cuota ✦ Cupón activo: ZATU2026 ✦ Licenciado por MINEDU R.M. N° 124-2026-MINEDU ✦ Matrícula totalmente Exonerada esta semana ✦ Clases prácticas presenciales en Huancayo ✦</span>
+        </div>
+    </div>
+
+    <!-- 1. NAVIGATION HEADER (Toulouse Asymmetric Design - No Cart) -->
+    <div class="fixed top-10 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 transition-all duration-300" id="navbar-container">
+        <header class="w-full max-w-[1400px] mx-auto bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 h-20 flex items-center justify-between px-6 sm:px-8 rounded-none" id="navbar">
+            
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="w-11 h-11 bg-brand-pink text-white border-2 border-slate-950 flex items-center justify-center relative font-sans font-black text-2xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <span class="absolute -top-1.5 -left-1.5 text-[10px] text-white font-extrabold">✦</span>
+                    Z
+                </span>
+                <div class="leading-none font-sans text-left">
+                    <span class="font-serif text-xl font-black tracking-tight text-slate-950 font-serif">ZATU</span>
+                    <span class="block text-[8px] text-brand-pink font-bold uppercase tracking-widest mt-0.5">Escuela de belleza</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-sans" id="navbar-links">
+                <!-- Nosotros submenu drop -->
+                <div class="relative group">
+                    <button class="text-xs uppercase tracking-widest font-black text-slate-900 hover:text-brand-pink transition-colors flex items-center gap-1">
+                        <span>Nosotros</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-900"></i>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4 hidden group-hover:block space-y-2">
+                        <a href="#beneficios" class="block text-[11px] font-black uppercase text-slate-900 hover:text-brand-pink">Propuesta Educativa</a>
+                        <a href="#sedes" class="block text-[11px] font-black uppercase text-slate-900 hover:text-brand-pink">Sede Huancayo</a>
+                    </div>
+                </div>
+
+                <!-- Carreras submenu drop -->
+                <div class="relative group">
+                    <button class="text-xs uppercase tracking-widest font-black text-slate-900 hover:text-brand-pink transition-colors flex items-center gap-1">
+                        <span>Carreras</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-900"></i>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-56 bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4 hidden group-hover:block space-y-2">
+                        <a href="#cursos" class="block text-[11px] font-black uppercase text-slate-900 hover:text-brand-pink">Carreras Técnicas</a>
+                        <a href="#cursos" class="block text-[11px] font-black uppercase text-slate-900 hover:text-brand-pink">Carreras para Gente que Trabaja</a>
+                    </div>
+                </div>
+
+                <a href="#contacto" class="text-xs uppercase tracking-widest font-black text-slate-900 hover:text-brand-pink transition-colors">Admisión</a>
+                <a href="#galeria" class="text-xs uppercase tracking-widest font-black text-slate-900 hover:text-brand-pink transition-colors">Comunidad</a>
+            </nav>
+
+            <!-- CTA Admissions Link -->
+            <div class="flex items-center gap-6 font-sans">
+                <a href="#contacto" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 border-2 border-slate-950 bg-brand-pink hover:bg-brand-pinkHover text-white font-black text-xs uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-white"></i>
+                    <span>Admisión 2026</span>
+                </a>
+            </div>
+
+            <button class="lg:hidden p-2 rounded-xl text-slate-900 hover:bg-slate-150 transition-colors" id="mobile-menu-btn" aria-label="Abrir menú">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </header>
+
+        <!-- Mobile Menu -->
+        <div class="hidden lg:hidden w-full max-w-[1400px] mx-auto mt-2 bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 space-y-4 text-slate-900" id="mobile-menu">
+            <a href="#inicio" class="block py-2 text-sm font-black uppercase tracking-wider hover:text-brand-pink">Inicio</a>
+            <a href="#cupones" class="block py-2 text-sm font-black uppercase tracking-wider hover:text-brand-pink">Descuentos</a>
+            <a href="#cursos" class="block py-2 text-sm font-black uppercase tracking-wider hover:text-brand-pink">Especialidades</a>
+            <a href="#beneficios" class="block py-2 text-sm font-black uppercase tracking-wider hover:text-brand-pink">Metodología</a>
+            <a href="#sedes" class="block py-2 text-sm font-black uppercase tracking-wider hover:text-brand-pink">Sedes</a>
+            <hr class="border-slate-950">
+            <a href="https://aulavirtual.zatu.edu.pe" class="block text-center py-2.5 bg-slate-50 border-2 border-slate-950 font-bold text-xs uppercase tracking-wider"><i data-lucide="key" class="w-3.5 h-3.5 inline text-brand-pink mr-1"></i> Aula Virtual</a>
+        </div>
+    </div>
+
+    <!-- 2. RADICAL HERO WITH CAROUSEL & FLOATING FORM (Toulouse Layout Clone) -->
+        <!-- 2. RADICAL HERO WITH 3-SLIDE FORM CAROUSEL (Uñas, Corte, Conexión) -->
+    <section id="inicio" class="relative w-full min-h-[700px] lg:h-[90vh] bg-white text-slate-900 overflow-hidden z-10 border-b-2 border-slate-950">
+        <!-- Slider Track Container -->
+        <div id="hero-slider-track" class="flex transition-transform duration-500 ease-in-out w-[300%] h-full" style="transform: translateX(0%);">
+            
+            <!-- Slide 1: Uñas -->
+            <div class="w-1/3 shrink-0 flex items-center bg-gradient-to-tr from-brand-50 via-white to-white pt-32 pb-16 lg:py-0 h-full">
+                <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Slide 1 Text -->
+                    <div class="lg:col-span-7 space-y-6 flex flex-col justify-center items-start lg:text-left">
+                        <span class="inline-block px-3.5 py-1 bg-slate-950 text-white text-[10px] font-black uppercase tracking-widest font-sans">ESPECIALIDAD DE UÑAS</span>
+                        <h1 class="font-sans text-5xl sm:text-7xl font-black text-slate-950 leading-tight tracking-tighter">
+                            TÚ NACISTE <br>
+                            PARA <span class="outline-text font-black">DISEÑAR</span> ✦
+                        </h1>
+                        <p class="text-slate-600 text-xs sm:text-sm max-w-md leading-relaxed font-sans font-light">
+                            Aprende Manicura avanzada, esculpido acrílico, polygel y decoración 3D. Clases prácticas presenciales en Huancayo.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#cursos" class="inline-flex items-center gap-2 px-6 h-12 border-2 border-slate-950 bg-[#000000] hover:bg-slate-900 text-white text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_#db2777]">
+                                <span>VER MALLA DE UÑAS</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Slide 1 Form -->
+                    <div class="lg:col-span-5 relative w-full max-w-[390px] mx-auto">
+                        <div class="bg-white border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] space-y-4">
+                            <div class="space-y-1">
+                                <span class="text-brand-pink font-extrabold text-[8px] uppercase tracking-widest block font-sans">ADMISIONES UÑAS</span>
+                                <h3 class="font-sans text-3xl font-black text-slate-950 leading-none">MATRÍCULA DE UÑAS</h3>
+                                <p class="text-slate-500 text-[10px] font-light font-sans leading-relaxed">Inscríbete hoy en Manicura & Nails Art y congela tu pensión.</p>
+                            </div>
+                            <form onsubmit="handleSliderFormSubmit(event, 'Manicura & Nails Art')" class="space-y-3 font-sans text-slate-900">
+                                <input type="text" required placeholder="Nombre y Apellidos" class="slide-form-name w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <input type="tel" required placeholder="Número Celular (999 999 999)" class="slide-form-phone w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <button type="submit" class="w-full h-12 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                                    QUIERO ESTUDIAR UÑAS
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Corte (Custom Image Background) -->
+            <div class="w-1/3 shrink-0 flex items-center relative pt-32 pb-16 lg:py-0 h-full bg-cover bg-center overflow-hidden" style="background-image: url('zatu_students_bg.jpg');">
+                <!-- Dark contrast overlay for background image readability -->
+                <div class="absolute inset-0 bg-slate-950/70 z-10"></div>
+                
+                <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-20">
+                    <!-- Left Slide 2 Text -->
+                    <div class="lg:col-span-7 space-y-6 flex flex-col justify-center items-start lg:text-left">
+                        <span class="inline-block px-3.5 py-1 bg-brand-pink text-white text-[10px] font-black uppercase tracking-widest font-sans">ESPECIALIDAD DE CORTE</span>
+                        <h1 class="font-sans text-5xl sm:text-7xl font-black text-white leading-tight tracking-tighter">
+                            DOMINA EL <br>
+                            NUEVO <span class="font-black text-brand-pink">CORTE</span> ✦
+                        </h1>
+                        <p class="text-slate-200 text-xs sm:text-sm max-w-md leading-relaxed font-sans font-light">
+                            Conviértete en especialista en Estilismo, Peluquería Comercial y Barbería Urbana. Formación práctica superior en Junín.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#cursos" class="inline-flex items-center gap-2 px-6 h-12 border-2 border-white bg-white hover:bg-slate-100 text-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_#db2777]">
+                                <span>VER MALLA DE CORTE</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-950"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Slide 2 Form -->
+                    <div class="lg:col-span-5 relative w-full max-w-[390px] mx-auto">
+                        <div class="bg-white border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#db2777] space-y-4">
+                            <div class="space-y-1">
+                                <span class="text-brand-pink font-extrabold text-[8px] uppercase tracking-widest block font-sans">ADMISIONES CORTE</span>
+                                <h3 class="font-sans text-3xl font-black text-slate-950 leading-none">MATRÍCULA DE CORTE</h3>
+                                <p class="text-slate-500 text-[10px] font-light font-sans leading-relaxed">Accede al 50% de beca en la especialidad de Peluquería y Barbería.</p>
+                            </div>
+                            <form onsubmit="handleSliderFormSubmit(event, 'Estilismo & Peluquería')" class="space-y-3 font-sans text-slate-900">
+                                <input type="text" required placeholder="Nombre y Apellidos" class="slide-form-name w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <input type="tel" required placeholder="Número Celular (999 999 999)" class="slide-form-phone w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <button type="submit" class="w-full h-12 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                                    QUIERO ESTUDIAR CORTE
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Conexión (Custom Video Slideshow Background) -->
+            <div class="w-1/3 shrink-0 flex items-center relative pt-32 pb-16 lg:py-0 h-full overflow-hidden">
+                <!-- Real Generated Background Video Player -->
+                <div class="absolute inset-0 z-0 select-none">
+                    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+                        <source src="zatu_video_bg.mp4" type="video/mp4" />
+                    </video>
+                    <!-- Mask overlay -->
+                    <div class="absolute inset-0 bg-slate-950/75 z-10"></div>
+                </div>
+                
+                <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-20">
+                    <!-- Left Slide 3 Text -->
+                    <div class="lg:col-span-7 space-y-6 flex flex-col justify-center items-start lg:text-left">
+                        <span class="inline-block px-3.5 py-1 bg-brand-pink text-white text-[10px] font-black uppercase tracking-widest font-sans">CONECTA CON ZATU</span>
+                        <h1 class="font-sans text-5xl sm:text-7xl font-black text-white leading-tight tracking-tighter">
+                            CONEXIÓN <br>
+                            DIRECTA <span class="font-black text-brand-pink">ADMISIÓN</span> ✦
+                        </h1>
+                        <p class="text-slate-200 text-xs sm:text-sm max-w-md leading-relaxed font-sans font-light">
+                            ¿Tienes dudas generales sobre pensiones, matrículas o campus? Escríbenos directamente y agenda tu visita presencial guiada en Huancayo.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#contacto" class="inline-flex items-center gap-2 px-6 h-12 border-2 border-white bg-white hover:bg-slate-100 text-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_#db2777]">
+                                <span>SOLICITAR COTIZACIÓN</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-950"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Slide 3 Form -->
+                    <div class="lg:col-span-5 relative w-full max-w-[390px] mx-auto">
+                        <div class="bg-white border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#db2777] space-y-4">
+                            <div class="space-y-1">
+                                <span class="text-brand-pink font-extrabold text-[8px] uppercase tracking-widest block font-sans">CONEXIÓN RÁPIDA</span>
+                                <h3 class="font-sans text-3xl font-black text-slate-950 leading-none">CONEXIÓN GENERAL</h3>
+                                <p class="text-slate-500 text-[10px] font-light font-sans leading-relaxed">Déjanos tus datos y un asesor académico especializado te llamará.</p>
+                            </div>
+                            <form onsubmit="handleSliderFormSubmit(event, 'Admisión General / Consulta')" class="space-y-3 font-sans text-slate-900">
+                                <input type="text" required placeholder="Nombre y Apellidos" class="slide-form-name w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <input type="tel" required placeholder="Número Celular (999 999 999)" class="slide-form-phone w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                                <button type="submit" class="w-full h-12 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                                    INICIAR CONEXIÓN
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Slider Controls: Arrows -->
+        <button onclick="prevHeroSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 z-40 bg-white border-2 border-slate-950 w-12 h-12 flex items-center justify-center shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-slate-100 hover:shadow-[5px_5px_0px_0px_#db2777] active:translate-x-[1px] active:translate-y-[1px] transition-all" aria-label="Anterior Slide">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="square" stroke-linejoin="miter" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+        <button onclick="nextHeroSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 z-40 bg-white border-2 border-slate-950 w-12 h-12 flex items-center justify-center shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-slate-100 hover:shadow-[5px_5px_0px_0px_#db2777] active:translate-x-[1px] active:translate-y-[1px] transition-all" aria-label="Siguiente Slide">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="square" stroke-linejoin="miter" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+
+        <!-- Slider Controls: Labeled Tab Indicators (Toulouse Asymmetric Style) -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex gap-3 font-sans font-black text-[9px] sm:text-[10px] uppercase tracking-widest">
+            <button onclick="goToHeroSlide(0)" class="hero-dot border-2 border-slate-950 bg-brand-500 text-white px-4 py-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-y-[1px] transition-all" aria-label="Slide 1">01. Uñas</button>
+            <button onclick="goToHeroSlide(1)" class="hero-dot border-2 border-slate-950 bg-white text-slate-900 px-4 py-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-y-[1px] transition-all" aria-label="Slide 2">02. Corte</button>
+            <button onclick="goToHeroSlide(2)" class="hero-dot border-2 border-slate-950 bg-white text-slate-900 px-4 py-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-y-[1px] transition-all" aria-label="Slide 3">03. Conexión</button>
+        </div>    </section>
+
+    <!-- 3. PREMIUM DISCOUNT COUPONS (Offset border cards) -->
+    <section id="cupones" class="py-24 bg-white w-full border-b border-slate-200">
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="space-y-1">
+                    <span class="text-brand-pink font-bold text-xs uppercase tracking-wider block font-sans">ADMISIÓN ZATU</span>
+                    <h2 class="font-sans text-4xl font-black text-slate-950 tracking-tight">BECAS Y DESCUENTOS ACTIVOS</h2>
+                    <p class="text-slate-555 text-xs font-light font-sans">Haz clic sobre un cupón para guardarlo y aplicarlo en tu cotización.</p>
+                </div>
+            </div>
+
+            <!-- Coupons grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 font-sans text-slate-900">
+                
+                <!-- Coupon 1 -->
+                <div onclick="copyCoupon('ZATU2026', this)" class="cursor-pointer bg-white border-2 border-slate-950 p-6 relative overflow-hidden flex justify-between items-center group shadow-[6px_6px_0px_0px_#7c3aed] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_0px_#db2777] transition-all duration-300">
+                    <div class="space-y-2">
+                        <span class="text-brand-pink font-black text-[8px] uppercase tracking-widest block font-sans">50% DESCUENTO</span>
+                        <h4 class="font-sans text-lg font-bold text-slate-900">Primera Cuota Fija</h4>
+                        <div class="inline-flex items-center gap-1 bg-slate-50 border-2 border-slate-950 px-3 py-1 rounded text-xs font-bold text-brand-500 tracking-wider">
+                            <span>ZATU2026</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-pink"></i>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-[9px] text-slate-400 block uppercase font-bold">Válido hasta:</span>
+                        <span class="text-xs font-bold text-slate-700">31 Agto 2026</span>
+                    </div>
+                </div>
+
+                <!-- Coupon 2 -->
+                <div onclick="copyCoupon('MATRICULAZERO', this)" class="cursor-pointer bg-white border-2 border-slate-950 p-6 relative overflow-hidden flex justify-between items-center group shadow-[6px_6px_0px_0px_#7c3aed] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_0px_#db2777] transition-all duration-300">
+                    <div class="space-y-2">
+                        <span class="text-brand-pink font-black text-[8px] uppercase tracking-widest block">100% OFF MATRÍCULA</span>
+                        <h4 class="font-sans text-lg font-bold text-slate-900">Matrícula Exonerada</h4>
+                        <div class="inline-flex items-center gap-1 bg-slate-50 border-2 border-slate-950 px-3 py-1 rounded text-xs font-bold text-brand-pink tracking-wider">
+                            <span>MATRICULAZERO</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-pink"></i>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-[9px] text-slate-400 block uppercase font-bold">Válido hasta:</span>
+                        <span class="text-xs font-bold text-slate-700">Esta semana</span>
+                    </div>
+                </div>
+
+                <!-- Coupon 3 -->
+                <div onclick="copyCoupon('KITCOMPLETO', this)" class="cursor-pointer bg-white border-2 border-slate-950 p-6 relative overflow-hidden flex justify-between items-center group shadow-[6px_6px_0px_0px_#7c3aed] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_0px_#db2777] transition-all duration-300">
+                    <div class="space-y-2">
+                        <span class="text-brand-pink font-black text-[8px] uppercase tracking-widest block font-sans">REGALO REGISTRO</span>
+                        <h4 class="font-sans text-lg font-bold text-slate-900">Kit de Belleza Gratis</h4>
+                        <div class="inline-flex items-center gap-1 bg-slate-50 border-2 border-slate-950 px-3 py-1 rounded text-xs font-bold text-brand-500 tracking-wider">
+                            <span>KITCOMPLETO</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-pink"></i>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-[9px] text-slate-400 block uppercase font-bold">Válido hasta:</span>
+                        <span class="text-xs font-bold text-slate-700">Cupos Limitados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACADEMIC TABS SELECTOR & ASYMMETRICAL CARDS (Toulouse Layout Copy - No Cart) -->
+    <section id="cursos" class="py-24 bg-slate-50 border-b border-slate-200 w-full overflow-hidden">
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 mb-12">
+            <div class="space-y-2 text-center max-w-xl mx-auto">
+                <span class="text-brand-pink font-bold text-xs uppercase tracking-wider block font-sans">ELIGE TU CAMINO</span>
+                <h2 class="font-sans text-4xl font-black text-slate-950 tracking-tight">CARRERAS Y ESPECIALIDADES</h2>
+                <p class="text-slate-550 text-xs font-light font-sans">Explora las opciones de estudio prácticas y con inserción laboral rápida.</p>
+            </div>
+
+            <!-- Program Academic Tabs -->
+            <div class="flex justify-center border-b border-slate-200 mt-12 max-w-2xl mx-auto font-sans font-bold">
+                <button onclick="switchProgramTab('carreras-tecnicas')" id="tab-btn-carreras-tecnicas" class="program-tab-btn py-4 px-6 border-b-2 border-brand-pink text-slate-900 font-black text-xs uppercase tracking-widest whitespace-nowrap">Carreras Técnicas</button>
+                <button onclick="switchProgramTab('cursos-cortos')" id="tab-btn-cursos-cortos" class="program-tab-btn py-4 px-6 border-b-2 border-transparent text-slate-400 hover:text-slate-900 font-black text-xs uppercase tracking-widest whitespace-nowrap">Cursos Cortos</button>
+            </div>
+        </div>
+
+        <!-- Academic Listings Grid -->
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12">
+            
+            <!-- Sub-Grid 1: Carreras Tecnicas -->
+            <div id="grid-carreras-tecnicas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 font-sans">
+                
+                <!-- Manicura -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" 
+                             onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80')"
+                             alt="Manicura" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm">3 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block font-sans">Carrera Profesional</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950">Manicura & Nails Art</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Acrílicos, nivelación rubber, polygel y diseños avanzados de salón.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block font-sans">S/ 700 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink font-sans font-sans">S/ 350 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=manicura" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Manicura%20%26%20Nails%20Art." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estilismo -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" 
+                             onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80')"
+                             alt="Estilismo" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm">12 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block font-sans">Carrera Profesional</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950 font-serif">Estilismo & Peluquería</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Cortes avanzados, moños de gala, química capilar y laceados orgánicos.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block">S/ 760 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink">S/ 380 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=estilismo" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Estilismo%20%26%20Peluquer%C3%ADa." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colorimetría -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1605497746444-17dfd3d75085?auto=format&fit=crop&w=600&q=80" 
+                             onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80')"
+                             alt="Colorimetría" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm">4 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block font-sans">Carrera Profesional</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950">Colorimetría Capilar</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Formulación química, balayage cardado, platinados y corrección de tonos.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0 font-sans">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block font-sans">S/ 780 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink font-sans font-sans">S/ 390 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=colorimetria" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Colorimetr%C3%ADa%20Capilar." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sub-Grid 2: Cursos Cortos -->
+            <div id="grid-cursos-cortos" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 font-sans">
+                
+                <!-- Barberia -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Barbería" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm">4 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block font-sans font-sans">Curso Especializado</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950 font-serif">Barbería & Corte</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Clipper fade masculino, ritual de toallas calientes y perfilado de barba.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0 font-sans">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block font-sans">S/ 640 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink font-sans font-sans">S/ 320 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=barberia" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Barber%C3%ADa." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cejas -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80" 
+                             onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1522337060762-d41222a27fec?auto=format&fit=crop&w=600&q=80')"
+                             alt="Cejas" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm">2 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block">Curso Especializado</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950">Cejas & Pestañas</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Depilación con hilo, visajismo con calibrador y lifting de pestañas.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block">S/ 580 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink">S/ 290 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=cejas" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Cejas%20%26%20Pesta%C3%B1as." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estetica -->
+                <div class="course-card bg-white border-2 border-slate-950 p-0 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_#db2777] transition-all duration-300 flex flex-col justify-between h-[470px] overflow-hidden">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 shrink-0 border-b-2 border-slate-950">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Estética" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 text-[8px] font-extrabold uppercase tracking-widest text-white bg-brand-pink px-2.5 py-1 rounded shadow-sm font-sans font-sans">6 MESES</span>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-brand-pink font-bold uppercase tracking-widest block font-sans">Curso Especializado</span>
+                            <h3 class="font-sans text-xl font-bold text-slate-950">Estética Facial</h3>
+                            <p class="text-slate-500 text-xs font-light line-clamp-2 leading-relaxed">Limpieza facial profunda, peelings químicos y aparatología facial.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-200 mt-4 shrink-0">
+                            <div>
+                                <span class="text-[8px] text-slate-400 line-through block">S/ 840 / mes</span>
+                                <span class="text-sm font-sans font-extrabold text-brand-pink">S/ 420 / mes</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <a href="detalle.html?curso=estetica" class="flex-grow text-center py-2.5 bg-slate-950 hover:bg-slate-900 text-white border-2 border-slate-950 text-[9px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_#db2777]">
+                                    <span>VER MALLA & PRECIOS</span>
+                                </a>
+                                <a href="https://wa.me/51999999999?text=Hola%20ZATU%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20carrera%20de%20Est%C3%A9tica%20Facial." target="_blank" class="px-3.5 py-2.5 bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-[10px] font-black uppercase tracking-widest transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. DIAGONAL SLANTED METODOLOGÍA SECTION -->
+    <section class="py-28 relative bg-[#0b0816] text-white overflow-hidden w-full border-b-2 border-slate-950">
+        <div class="absolute inset-0 bg-[#0b0816] transform skew-y-2 origin-top-left border-y-2 border-slate-950"></div>
+        <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left: Text -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="text-brand-pink font-extrabold text-xs uppercase tracking-widest block font-sans">METODOLOGÍA DE DISEÑO</span>
+                <h3 class="font-sans text-5xl font-black text-white leading-none tracking-tight">EL ADN DE ZATU</h3>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans font-light">
+                    Aprende con una metodología 100% práctica enfocada en que inicies tu propio negocio. Certificación modular oficial respaldada por convenios estratégicos.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-sans text-xs">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white uppercase tracking-wider flex items-center gap-1.5"><span class="text-brand-pink">✦</span> Mallas Prácticas</h4>
+                        <p class="text-slate-400 font-light">Módulos mensuales dinámicos que te habilitan a trabajar progresivamente.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white uppercase tracking-wider flex items-center gap-1.5"><span class="text-brand-pink">✦</span> Inserción Rápida</h4>
+                        <p class="text-slate-400 font-light">Accede a nuestra exclusiva bolsa de trabajo y ferias de estética nacionales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Circular progress employability -->
+            <div class="lg:col-span-6 bg-white border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#db2777] flex items-center justify-between gap-6 text-slate-900">
+                <div class="space-y-2 font-sans text-left">
+                    <span class="text-brand-pink font-black text-[9px] uppercase tracking-widest block">EMPLEABILIDAD</span>
+                    <h4 class="font-sans text-2xl font-black text-slate-950 leading-none">98% DE INSERCIÓN</h4>
+                    <p class="text-slate-555 text-[11px] font-light leading-relaxed">Nuestras egresadas son las más demandadas del sector estético en el país.</p>
+                </div>
+                <!-- Circular SVG Progress Chart -->
+                <div class="relative w-24 h-24 flex items-center justify-center shrink-0">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="9" fill="transparent" />
+                        <circle cx="50" cy="50" r="40" stroke="#7c3aed" stroke-width="9" fill="transparent" 
+                                stroke-dasharray="251.2" stroke-dashoffset="5" stroke-linecap="round" />
+                    </svg>
+                    <div class="absolute text-center leading-none font-sans font-sans">
+                        <span class="text-2xl font-black text-slate-900">98%</span>
+                        <span class="block text-[6px] text-slate-400 uppercase tracking-widest font-sans font-bold">Éxito</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. BEFORE & AFTER WIDGET + MAP BENTO GRID -->
+    <section class="py-24 bg-white w-full border-b border-slate-200">
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Card C: Before & After comparison widget (Uñas / Nails Art) -->
+            <div class="lg:col-span-6 bg-slate-50 border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#7c3aed] flex flex-col justify-between">
+                <div class="space-y-2 mb-6">
+                    <span class="text-brand-pink font-bold text-[9px] uppercase tracking-wider block font-sans">TRABAJOS REALES</span>
+                    <h3 class="font-sans text-3xl font-black text-slate-900 leading-tight">Resultados de Manicura</h3>
+                    <p class="text-slate-500 text-xs font-light font-sans leading-relaxed">Arrastra el control deslizante rosa para ver el cambio de uñas naturales sin diseño (antes) a unas uñas esculpidas con diseño artístico ZATU (después).</p>
+                </div>
+
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[500px] h-[320px] border-2 border-slate-950 relative ba-slider select-none bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" id="before-after-slider">
+                        <!-- Después (Decorated nails/nail art) -->
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" 
+                             onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80')"
+                             alt="Después" class="w-full h-full object-cover">
+                        <span class="absolute right-4 bottom-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-black/60 px-3 py-1 rounded z-20 font-sans">Después</span>
+                        
+                        <!-- Antes (Natural plain nails/hands) -->
+                        <div class="ba-before absolute top-0 left-0 h-full overflow-hidden" id="ba-before-container" style="width: 50%;">
+                            <img src="https://images.unsplash.com/photo-1610992015732-2449b0c2667c?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80')"
+                                 alt="Antes" class="absolute top-0 left-0 w-[500px] h-[320px] object-cover" style="max-width: none;">
+                            <span class="absolute left-4 bottom-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-brand-500 px-3 py-1 rounded z-20 font-sans">Antes</span>
+                        </div>
+
+                        <!-- Handle with pulsing border -->
+                        <div class="ba-handle" id="ba-slider-handle" style="left: 50%;">
+                            <div class="ba-handle-pulse"></div>
+                            <div class="ba-handle-btn">
+                                <i data-lucide="chevrons-left-right" class="w-3.5 h-3.5 text-brand-pink"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card D: Google Maps Location Embed (Sedes) -->
+            <div class="lg:col-span-6 bg-slate-50 border-2 border-slate-950 p-8 rounded-none shadow-[8px_8px_0px_0px_#db2777] flex flex-col justify-between" id="sedes">
+                <div class="space-y-2 mb-6">
+                    <span class="text-brand-pink font-bold text-[9px] uppercase tracking-wider block font-sans">SEDE CENTRAL</span>
+                    <h3 class="font-sans text-3xl font-black text-slate-900 leading-tight">CAMPUS HUANCAYO</h3>
+                    <p class="text-slate-500 text-xs font-light font-sans leading-relaxed">Visítanos en nuestra sede equipada a unos metros de Real Plaza. Encuéntranos fácilmente en el mapa interactivo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                    <div class="sm:col-span-5 space-y-3 font-sans">
+                        <div id="card-sede-huancayo" class="sede-card border-2 border-slate-950 bg-white p-4 rounded-none text-xs shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            <h4 class="font-sans font-bold text-slate-900">ZATU Huancayo</h4>
+                            <p class="text-[10px] text-slate-500 font-light mt-1 font-sans">Jr. Huancas N° 750<br>(A unos metros de Real Plaza)</p>
+                            <p class="text-[9px] text-brand-pink font-bold mt-2">Cel. 999 999 999</p>
+                        </div>
+                    </div>
+                    
+                    <div class="sm:col-span-7 flex justify-center bg-white p-2 border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] h-[240px] overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.831518388484!2d-75.2052441!3d-12.0654637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9108e547bb27a8fb%3A0xe8d0ba2e53efc3cf!2sJr.%20Huancas%20750%2C%20Huancayo%2012001!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>        </div>
+    </section>
+
+    <!-- 7. ADMISSION FORM SECTION -->
+    <section id="contacto" class="py-24 bg-slate-100 text-slate-900 w-full border-t border-slate-200">
+        <div class="w-full max-w-[800px] mx-auto px-6 font-sans">
+            <div class="bg-white border-2 border-slate-950 rounded-none p-8 sm:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="text-brand-pink font-bold text-xs uppercase tracking-wider block font-sans">MATRÍCULA DIGITAL</span>
+                    <h2 class="font-sans text-4xl font-black text-slate-950 tracking-tight">SOLICITAR COTIZACIÓN</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm font-light font-sans">Activa tus beneficios de descuento instantáneos.</p>
+                </div>
+
+                <form onsubmit="handleFormSubmit(event)" class="space-y-4 text-slate-900">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500 font-sans font-sans">Nombre completo</label>
+                            <input id="form-lead-name" type="text" required placeholder="Ej. Valeria Montes" class="w-full bg-slate-50 border-2 border-slate-950 rounded-none px-4 h-12 text-sm placeholder-slate-400 focus:outline-none focus:bg-white transition-all font-sans">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500 font-sans">WhatsApp de contacto</label>
+                            <input id="form-lead-phone" type="tel" required placeholder="Ej. 999 999 999" class="w-full bg-slate-50 border-2 border-slate-950 rounded-none px-4 h-12 text-sm placeholder-slate-400 focus:outline-none focus:bg-white transition-all">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full h-12 rounded-none bg-brand-pink hover:bg-brand-pinkHover text-white border-2 border-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">ENVIAR CONSULTA</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-white py-16 w-full border-t-2 border-slate-950 font-sans">
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 text-center sm:text-left">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3 font-sans">
+                    <span class="font-serif text-xl font-bold tracking-widest text-white">ZATU<span class="text-brand-pink">✦</span></span>
+                    <p class="text-slate-400 text-xs font-light max-w-xs leading-relaxed font-sans">Escuela técnica superior de belleza y cosmetología en el Perú.</p>
+                </div>
+                <div class="space-y-3 font-sans">
+                    <h4 class="font-serif text-sm font-bold text-brand-pink uppercase tracking-wider font-serif">Admisión</h4>
+                    <p class="text-slate-400 text-xs font-light font-sans font-sans">Matrícula 100% exonerada durante esta semana de preventa.</p>
+                </div>
+                <div class="space-y-3 font-sans font-sans">
+                    <h4 class="font-serif text-sm font-bold text-brand-pink uppercase tracking-wider font-serif">Campus Central</h4>
+                    <p class="text-slate-400 text-xs font-light">Dirección: Jr. Huancas N° 750, Huancayo (Junín). Cel. 999 999 999</p>
+                </div>
+            </div>
+            <div class="border-t border-brand-500/10 pt-6 mt-8 text-[9px] text-slate-500 font-light flex flex-col sm:flex-row justify-between items-center gap-2 font-sans">
+                <p>© 2026 ZATU - Escuela de belleza. Todos los derechos reservados. R.M. N° 124-2026-MINEDU.</p>
+                <p class="font-serif">Brilla con propósito ✦</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DYNAMIC CONTROLLER SCRIPTS -->
+    <script>
+        // Copy coupon clip animation
+        function copyCoupon(code, cardElement) {
+            navigator.clipboard.writeText(code).then(() => {
+                const badge = document.createElement('span');
+                badge.className = 'absolute bottom-2 right-2 bg-green-500 text-white text-[8px] font-bold px-2 py-0.5 rounded animate-bounce';
+                badge.textContent = '¡Copiado!';
+                cardElement.appendChild(badge);
+                setTimeout(() => badge.remove(), 2000);
+            });
+        }
+
+        // Image error fallback helper
+        function handleImgErr(img, fallbackUrl) {
+            img.onerror = null;
+            img.src = fallbackUrl;
+        }
+
+        // Academic tabs switch (TLS Copy)
+        function switchProgramTab(tabName) {
+            document.querySelectorAll('.program-tab-btn').forEach(btn => {
+                btn.className = 'program-tab-btn py-4 px-6 border-b-2 border-transparent text-slate-455 hover:text-slate-900 font-bold text-xs uppercase tracking-widest whitespace-nowrap';
+            });
+            document.getElementById('tab-btn-' + tabName).className = 'program-tab-btn py-4 px-6 border-b-2 border-brand-pink text-slate-900 font-bold text-xs uppercase tracking-widest whitespace-nowrap';
+
+            if (tabName === 'carreras-tecnicas') {
+                document.getElementById('grid-carreras-tecnicas').classList.remove('hidden');
+                document.getElementById('grid-cursos-cortos').classList.add('hidden');
+            } else {
+                document.getElementById('grid-carreras-tecnicas').classList.add('hidden');
+                document.getElementById('grid-cursos-cortos').classList.remove('hidden');
+            }
+        }
+
+        // Before/After comparison slider
+        function initBeforeAfterSlider() {
+            const slider = document.getElementById('before-after-slider');
+            const beforeContainer = document.getElementById('ba-before-container');
+            const handle = document.getElementById('ba-slider-handle');
+            if (!slider || !beforeContainer || !handle) return;
+
+            let isDragging = false;
+
+            function setPosition(x) {
+                const rect = slider.getBoundingClientRect();
+                let percentage = ((x - rect.left) / rect.width) * 100;
+                if (percentage < 0) percentage = 0;
+                if (percentage > 100) percentage = 100;
+                beforeContainer.style.width = percentage + '%';
+                handle.style.left = percentage + '%';
+            }
+
+            slider.addEventListener('mousedown', (e) => { isDragging = true; setPosition(e.clientX); });
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => { if (isDragging) setPosition(e.clientX); });
+
+            slider.addEventListener('touchstart', (e) => { isDragging = true; setPosition(e.touches[0].clientX); });
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => { if (isDragging) setPosition(e.touches[0].clientX); });
+        }
+
+        // Sede selection
+        function selectSede(sedeId) {
+            // Function preserved for compatibility
+            console.log("Sede selected:", sedeId);
+        }
+
+        // Form submits (Admissions Form & Lead Form)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            let selectedCourse = "General";
+            let name = "";
+            let phone = "";
+            
+            // Check form source
+            if (e.target.querySelector('#form-course')) {
+                selectedCourse = e.target.querySelector('#form-course').value;
+                name = e.target.querySelector('#form-name').value;
+                phone = e.target.querySelector('#form-phone').value;
+            } else {
+                name = e.target.querySelector('#form-lead-name').value;
+                phone = e.target.querySelector('#form-lead-phone').value;
+            }
+
+            const message = "Hola ZATU - Escuela de belleza, mi nombre es " + name + " (Tel: " + phone + "). Deseo solicitar información de matrícula para el programa de: " + selectedCourse + " en la sede Huancayo.";
+            const url = "https://wa.me/51999999999?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+            e.target.reset();
+        }
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Init onload
+        
+        // Hero Slider Controller
+        let currentHeroSlideIndex = 0;
+        const totalHeroSlides = 3;
+
+        function updateHeroSliderUI() {
+            const track = document.getElementById('hero-slider-track');
+            if (track) {
+                // Since width is 300% and we have 3 slides, shifts are 0%, -33.3333%, -66.6666%
+                const offset = -(currentHeroSlideIndex * 33.3333);
+                track.style.transform = 'translateX(' + offset + '%)';
+            }
+
+            // Update Dots styling
+            const dots = document.querySelectorAll('.hero-dot');
+            dots.forEach((dot, idx) => {
+                if (idx === currentHeroSlideIndex) {
+                    dot.className = 'hero-dot border-2 border-slate-950 bg-brand-500 text-white px-4 py-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-y-[1px] transition-all';
+                } else {
+                    dot.className = 'hero-dot border-2 border-slate-950 bg-white text-slate-900 px-4 py-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-y-[1px] transition-all';
+                }
+            });
+        }
+
+        window.goToHeroSlide = function(index) {
+            currentHeroSlideIndex = index;
+            updateHeroSliderUI();
+        };
+
+        window.nextHeroSlide = function() {
+            currentHeroSlideIndex = (currentHeroSlideIndex + 1) % totalHeroSlides;
+            updateHeroSliderUI();
+        };
+
+        window.prevHeroSlide = function() {
+            currentHeroSlideIndex = (currentHeroSlideIndex - 1 + totalHeroSlides) % totalHeroSlides;
+            updateHeroSliderUI();
+        };
+
+        // Automatic slider rotation
+        let sliderTimer = setInterval(nextHeroSlide, 8000);
+        
+        // Reset timer on user interaction
+        function resetSliderTimer() {
+            clearInterval(sliderTimer);
+            sliderTimer = setInterval(nextHeroSlide, 8000);
+        }
+
+        // Add interaction reset to controls
+        document.querySelectorAll('.hero-dot, [aria-label="Anterior Slide"], [aria-label="Siguiente Slide"]').forEach(btn => {
+            btn.addEventListener('click', resetSliderTimer);
+        });
+
+        // Form submit handlers for slider forms
+        window.handleSliderFormSubmit = function(e, program) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.querySelector('.slide-form-name').value;
+            const phone = form.querySelector('.slide-form-phone').value;
+
+            const message = "Hola ZATU - Escuela de belleza, mi nombre es " + name + " (Tel: " + phone + "). Deseo solicitar informes y cotizar mi vacante para la especialidad de: " + program + " en la sede Huancayo.";
+            const url = "https://wa.me/51999999999?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+            form.reset();
+        };
+window.addEventListener('DOMContentLoaded', () => {
+            initBeforeAfterSlider();
+            selectSede('huancayo');
+
+            // Scroll reveal animation observer
+            const reveals = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZATU - Escuela de Estética & Alta Peluquería</title>
+    
+    <!-- Fonts: Cormorant Garamond (luxury serif) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            50: '#fdfbf7',   // Ivory Cream Base background
+                            100: '#f6f1e9',  // Soft Warm Stone
+                            200: '#e6dbbf',  // Pale Warm Gold
+                            500: '#c5a880',  // Muted Gold
+                            600: '#9b7623',  // Deep Luxury Gold
+                            900: '#3c3024',  // Warm Charcoal Brown
+                            950: '#1a1510',  // Absolute Dark Charcoal
+                            accent: '#5a1027' // Luxury Burgundy / Wine red
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #fdfbf7; }
+        ::-webkit-scrollbar-thumb { background: #9b7623; border-radius: 10px; }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Before/After Custom Styles */
+        .ba-slider { position: relative; overflow: hidden; }
+        .ba-before { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        .ba-handle { position: absolute; top: 0; bottom: 0; width: 2px; background: #9b7623; cursor: ew-resize; z-index: 30; }
+        .ba-handle-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 38px; height: 38px; border-radius: 50%; background: #ffffff;
+            border: 1px solid #9b7623; color: #1a1510; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 10px;
+        }
+    </style>
+</head>
+<body class="bg-luxury-50 text-luxury-950 font-sans antialiased overflow-x-hidden">
+
+    <!-- Top header notice -->
+    <div class="bg-luxury-950 text-white text-[9px] sm:text-xs font-bold uppercase tracking-widest text-center py-2.5 px-4 border-b border-luxury-600/20">
+        ✦ ADMISIÓN 2026 ABIERTA: 50% DE DESCUENTO EN TU PRIMERA MENSUALIDAD — CUPOS LIMITADOS ✦
+    </div>
+
+    <!-- 1. HEADER / NAVIGATION BAR -->
+    <div class="fixed top-10 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 transition-all duration-300" id="navbar-container">
+        <header class="max-w-5xl mx-auto rounded-full bg-white/90 backdrop-blur-md border border-luxury-200/50 shadow-sm transition-all duration-300 h-16 sm:h-20 flex items-center justify-between px-6 sm:px-8" id="navbar">
+            <a href="#inicio" class="flex items-center gap-2" id="navbar-logo">
+                <span class="w-9 h-9 rounded-full bg-luxury-950 flex items-center justify-center text-white relative shadow-sm transition-all duration-300" id="navbar-logo-icon">
+                    <span class="absolute -top-1.5 -left-1 text-[11px] text-luxury-500 font-extrabold">✦</span>
+                    Z
+                </span>
+                <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-luxury-950" id="navbar-logo-text">ZATU<span class="text-luxury-600">✦</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8" id="navbar-links">
+                <a href="#inicio" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Inicio</a>
+                <a href="#cursos" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Cursos</a>
+                <a href="#beneficios" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Beneficios</a>
+                <a href="#galeria" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Galería</a>
+                <a href="#sedes" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Sedes</a>
+                <a href="#contacto" class="text-xs uppercase tracking-widest font-semibold text-luxury-950/80 hover:text-luxury-600 transition-colors">Contacto</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#contacto" id="navbar-cta" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-luxury-950 text-white font-bold text-xs uppercase tracking-widest hover:bg-luxury-900 transition-all">
+                    <span>Inscribirse</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-luxury-500"></i>
+                </a>
+            </div>
+
+            <button class="md:hidden p-2 rounded-full text-luxury-950 hover:bg-luxury-100 transition-colors" id="mobile-menu-btn" aria-label="Abrir menú">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </header>
+
+        <div class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-lg border border-luxury-200 shadow-md p-6 space-y-4 text-luxury-950" id="mobile-menu">
+            <a href="#inicio" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Inicio</a>
+            <a href="#cursos" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Cursos</a>
+            <a href="#beneficios" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Beneficios</a>
+            <a href="#galeria" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Galería</a>
+            <a href="#sedes" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Sedes</a>
+            <a href="#contacto" class="block py-2 text-sm font-bold uppercase tracking-widest hover:text-luxury-600">Contacto</a>
+            <a href="#contacto" class="block text-center py-3 rounded-full bg-luxury-950 text-white font-bold text-xs uppercase tracking-widest">Inscribirme Hoy</a>
+        </div>
+    </div>
+
+    <!-- 2. HERO SECTION - ULTRA PREMIUM ASYMMETRICAL COLLAGE -->
+    <section id="inicio" class="relative min-h-screen pt-40 pb-24 flex items-center justify-center overflow-hidden z-10 bg-luxury-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Area -->
+                <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-luxury-100 border border-luxury-200 text-[10px] font-bold uppercase tracking-widest text-luxury-600">
+                        ✦ ESCUELA DE ALTA ESTÉTICA & BELLEZA
+                    </span>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-light text-luxury-950 leading-[1.05] tracking-tight">
+                        El arte de la belleza <br>
+                        elevado a nivel <span class="font-serif italic font-normal text-luxury-600">profesional</span>.
+                    </h1>
+                    <p class="text-luxury-900/80 font-light text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Formamos a las futuras líderes del estilismo, la manicura y la estética avanzada en el Perú con planes de estudio 100% prácticos y certificación oficial.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#cursos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 h-14 rounded-full bg-luxury-950 text-white font-bold text-xs uppercase tracking-widest hover:bg-luxury-900 transition-all shadow-sm">
+                            <span>Explorar Carreras</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 h-14 rounded-full bg-white hover:bg-luxury-100 border border-luxury-200 text-luxury-950 font-bold text-xs uppercase tracking-widest transition-all">
+                            <span>Solicitar Admisión</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Collage Area (Dynamism and Luxury Aesthetic) -->
+                <div class="lg:col-span-6 relative flex justify-center h-[420px] sm:h-[500px]">
+                    <!-- Large image in background offset -->
+                    <div class="absolute w-[240px] sm:w-[280px] h-[340px] sm:h-[400px] left-4 top-4 rounded-[2rem] overflow-hidden shadow-lg border border-luxury-200/50 bg-white z-10 transition-all duration-700 hover:scale-105">
+                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Estilismo" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Small overlapping floating card 1 -->
+                    <div class="absolute w-[180px] sm:w-[200px] h-[220px] sm:h-[250px] right-4 top-16 rounded-[2rem] overflow-hidden shadow-xl border border-luxury-200 z-20 bg-white transition-all duration-700 hover:scale-105">
+                        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80" alt="Manicura" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Small floating statistics badge -->
+                    <div class="absolute left-1/3 bottom-4 z-30 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-luxury-200 flex items-center gap-3 animate-bounce">
+                        <span class="w-8 h-8 rounded-xl bg-luxury-100 flex items-center justify-center text-luxury-600">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <p class="text-[8px] text-slate-500 font-bold uppercase tracking-wider">Certificación</p>
+                            <p class="text-xs text-luxury-950 font-bold">Oficial Minedu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TRUST PARTNERS -->
+    <section class="py-10 bg-luxury-100 border-y border-luxury-200 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 opacity-90">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-luxury-900/60 text-center sm:text-left">Trabajamos y entrenamos con marcas de prestigio mundial:</span>
+                <div class="flex flex-wrap justify-center sm:justify-end items-center gap-6 sm:gap-8">
+                    <span class="font-serif text-lg font-bold tracking-wider text-luxury-950/60 hover:text-luxury-950 transition-colors">WELLA</span>
+                    <span class="font-sans text-base font-extrabold tracking-tight text-luxury-950/60 hover:text-luxury-950 transition-colors">L'ORÉAL</span>
+                    <span class="font-serif text-lg font-light tracking-wide text-luxury-950/60 hover:text-luxury-950 transition-colors">O·P·I</span>
+                    <span class="font-sans text-lg font-black tracking-tighter text-luxury-950/60 hover:text-luxury-950 transition-colors">M·A·C</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACADEMIC CATALOG (HORIZONTAL DYNAMIC LISTS) -->
+    <section id="cursos" class="reveal-element py-24 bg-white relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">Elige tu Especialidad</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-light text-luxury-950 tracking-tight">Especialidades Profesionales</h2>
+                <div class="w-12 h-[1px] bg-luxury-600 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Search input bar -->
+            <div class="max-w-md mx-auto mb-8 relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-luxury-500">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </div>
+                <input type="text" id="course-search-input" onkeyup="handleSearch()" placeholder="Busca tu especialidad... Ej. acrílico, tinte" class="w-full bg-luxury-50 border border-luxury-200 rounded-full pl-11 pr-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:ring-2 focus:ring-luxury-600/10 focus:outline-none transition-all shadow-sm">
+            </div>
+
+            <!-- Custom Category Pills -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <button onclick="filterCategory('all', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-950 text-white">Todos</button>
+                <button onclick="filterCategory('manicura', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Manicura</button>
+                <button onclick="filterCategory('estilismo', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Estilismo</button>
+                <button onclick="filterCategory('barberia', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Barbería</button>
+                <button onclick="filterCategory('colorimetria', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Colorimetría</button>
+                <button onclick="filterCategory('cejas', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Cejas & Pestañas</button>
+                <button onclick="filterCategory('estetica', this)" class="category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950">Estética</button>
+            </div>
+
+            <!-- Horizontal grid for catalog (Horizontal dynamic card design) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="courses-carousel-track">
+                <!-- Courses injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BEFORE & AFTER SLIDER (CASO DE ESTUDIO DE EXCELENCIA) -->
+    <section class="reveal-element py-24 bg-luxury-100 relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">Casos de Éxito Práctico</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-light text-luxury-950 tracking-tight leading-tight">Resultados de Nivel <br>Profesional</h2>
+                    <div class="w-12 h-[1px] bg-luxury-600"></div>
+                    <p class="text-luxury-900/80 text-sm font-light leading-relaxed">
+                        Desliza la barra central para comparar el cabello original ("Antes") con el acabado final matizado ("Después") realizado por nuestras alumnas del programa avanzado de Colorimetría.
+                    </p>
+                    <div class="bg-white border border-luxury-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+                        <span class="w-8 h-8 rounded-full bg-luxury-950 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-sm">
+                            <i data-lucide="mouse-pointer" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-bold text-luxury-950 uppercase tracking-wide">Toma el control</p>
+                            <p class="text-slate-500 text-xs font-light">Arrastra la barra dorada central horizontalmente para realizar la comparación dinámica en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Comparison Slider -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="w-full max-w-[600px] rounded-3xl overflow-hidden shadow-2xl border border-luxury-200 relative ba-slider select-none" id="before-after-slider">
+                        <!-- Después -->
+                        <img src="https://images.unsplash.com/photo-1620331789556-992381c62645?auto=format&fit=crop&w=800&q=80" alt="Resultado Después" class="w-full h-auto max-h-[400px] object-cover">
+                        <span class="absolute right-4 bottom-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-black/60 px-3 py-1 rounded-full z-20">Después</span>
+                        
+                        <!-- Antes -->
+                        <div class="ba-before" id="ba-before-container" style="width: 50%;">
+                            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Cabello Antes" class="w-full h-auto max-h-[400px] object-cover" style="max-width: 600px;">
+                            <span class="absolute left-4 bottom-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-luxury-600 px-3 py-1 rounded-full z-20">Antes</span>
+                        </div>
+
+                        <!-- Handle -->
+                        <div class="ba-handle" id="ba-slider-handle" style="left: 50%;">
+                            <div class="ba-handle-btn">
+                                <i data-lucide="chevrons-left-right" class="w-4 h-4 text-luxury-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PORTFOLIO DE ALUMNAS -->
+    <section id="galeria" class="reveal-element py-24 bg-white relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">Evidencia de Aprendizaje</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-light text-luxury-950 tracking-tight">Resultados de Alumnas</h2>
+                <div class="w-12 h-[1px] bg-luxury-600 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Portfolio Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-luxury-50 rounded-3xl border border-luxury-200 shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80" alt="Nail Art" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-luxury-600 px-3 py-1 rounded-full">Manicura</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Esmaltado de Precisión</h4>
+                        <p class="text-luxury-900/60 text-xs font-light">Diseño en acrílico y nivelación rubber. Creado por la alumna Valeria M. en el taller clínico.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-luxury-200/50 text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                            <span>Alumna: Valeria M.</span>
+                            <span class="text-luxury-600 font-bold">★ Nota: A+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-luxury-50 rounded-3xl border border-luxury-200 shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Peinado Novia" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-luxury-600 px-3 py-1 rounded-full">Estilismo</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Peinado de Novia</h4>
+                        <p class="text-luxury-900/60 text-xs font-light">Moño alto de gala para eventos. Creado por la alumna Sofía R. bajo tutoría profesional.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-luxury-200/50 text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                            <span>Alumna: Sofía R.</span>
+                            <span class="text-luxury-600 font-bold">★ Nota: A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-luxury-50 rounded-3xl border border-luxury-200 shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Barber Cut" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <span class="absolute top-4 left-4 text-[9px] font-extrabold uppercase tracking-widest text-white bg-luxury-600 px-3 py-1 rounded-full">Barbería</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Fade Urbano</h4>
+                        <p class="text-luxury-900/60 text-xs font-light">Degradado con perfilado de barba clásica. Realizado por el alumno Daniel K.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-luxury-200/50 text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                            <span>Alumno: Daniel K.</span>
+                            <span class="text-luxury-600 font-bold">★ Nota: A+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LA EXPERIENCIA ACADÉMICA / BENEFICIOS (DYNAMISM COUNTERS) -->
+    <section id="beneficios" class="reveal-element py-24 bg-luxury-100 relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">¿Por qué estudiar en ZATU?</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-light text-luxury-950 tracking-tight">Beneficios Institucionales</h2>
+                <div class="w-12 h-[1px] bg-luxury-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-luxury-200 shadow-sm space-y-4">
+                    <span class="w-10 h-10 rounded-full bg-luxury-100 flex items-center justify-center text-luxury-600">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-luxury-950">Malla Curricular Moderna</h3>
+                    <p class="text-luxury-900/60 text-xs font-light leading-relaxed">Contenidos curriculares alineados a las tendencias internacionales de la moda y la belleza.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-luxury-200 shadow-sm space-y-4">
+                    <span class="w-10 h-10 rounded-full bg-luxury-100 flex items-center justify-center text-luxury-600">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-luxury-950">Horarios Flexibles</h3>
+                    <p class="text-luxury-900/60 text-xs font-light leading-relaxed">Estudia por turnos en la mañana, tarde o noche, o conéctate en nuestras modalidades intensivas de fin de semana.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-luxury-200 shadow-sm space-y-4">
+                    <span class="w-10 h-10 rounded-full bg-luxury-100 flex items-center justify-center text-luxury-600">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-luxury-950">Bolsa de Trabajo Activa</h3>
+                    <p class="text-luxury-900/60 text-xs font-light leading-relaxed">Acceso a convenios con cadenas de salones de belleza y spas más importantes del Perú.</p>
+                </div>
+            </div>
+
+            <!-- Stat counters -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-luxury-200 max-w-4xl mx-auto mt-16">
+                <div class="text-center space-y-1">
+                    <p class="text-4xl font-serif font-bold text-luxury-950 flex justify-center items-baseline">
+                        <span class="stat-counter" data-target="15000">0</span><span class="text-luxury-600 text-xl font-bold">+</span>
+                    </p>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Egresadas con Éxito</p>
+                </div>
+                <div class="text-center space-y-1">
+                    <p class="text-4xl font-serif font-bold text-luxury-950 flex justify-center items-baseline">
+                        <span class="stat-counter" data-target="98">0</span><span class="text-luxury-600 text-xl font-bold">%</span>
+                    </p>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Empleabilidad</p>
+                </div>
+                <div class="text-center space-y-1">
+                    <p class="text-4xl font-serif font-bold text-luxury-950 flex justify-center items-baseline">
+                        <span class="stat-counter" data-target="12">0</span>
+                    </p>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Sedes en Perú</p>
+                </div>
+                <div class="text-center space-y-1">
+                    <p class="text-4xl font-serif font-bold text-luxury-950 flex justify-center items-baseline">
+                        <span class="stat-counter" data-target="100">0</span><span class="text-luxury-600 text-xl font-bold">%</span>
+                    </p>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Clases Prácticas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. INTERACTIVE PERU MAP & SEDES -->
+    <section id="sedes" class="reveal-element py-24 bg-white relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">Nuestras Sedes</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-light text-luxury-950 tracking-tight">Presencia en el Perú</h2>
+                <div class="w-12 h-[1px] bg-luxury-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Campus list cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Lima -->
+                    <div onclick="selectSede('lima')" id="card-sede-lima" class="sede-card border border-luxury-200 bg-luxury-50 p-6 rounded-3xl transition-all duration-300 cursor-pointer shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Sede Flagship Lima - Surco</h4>
+                        <p class="text-slate-500 text-xs font-light">Av. Primavera 1024, Santiago de Surco. Taller Clínico Integrado.</p>
+                        <p class="text-[10px] text-luxury-600 font-bold uppercase tracking-wider mt-2 flex items-center gap-1">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i> Cel. 987654321
+                        </p>
+                    </div>
+
+                    <!-- Trujillo -->
+                    <div onclick="selectSede('trujillo')" id="card-sede-trujillo" class="sede-card border border-transparent bg-white p-6 rounded-3xl transition-all duration-300 cursor-pointer hover:bg-luxury-100/50">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Sede Trujillo - El Golf</h4>
+                        <p class="text-slate-500 text-xs font-light">Av. El Golf 450, Trujillo. Laboratorios de Estética Homologados.</p>
+                        <p class="text-[10px] text-luxury-600 font-bold uppercase tracking-wider mt-2 flex items-center gap-1">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i> Cel. 955666777
+                        </p>
+                    </div>
+
+                    <!-- Arequipa -->
+                    <div onclick="selectSede('arequipa')" id="card-sede-arequipa" class="sede-card border border-transparent bg-white p-6 rounded-3xl transition-all duration-300 cursor-pointer hover:bg-luxury-100/50">
+                        <h4 class="font-serif text-lg font-bold text-luxury-950">Sede Arequipa - Cayma</h4>
+                        <p class="text-slate-500 text-xs font-light">Av. Cayma 204, Cayma. Centro de Formación Práctica en Cortes.</p>
+                        <p class="text-[10px] text-luxury-600 font-bold uppercase tracking-wider mt-2 flex items-center gap-1">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i> Cel. 944333222
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SVG Map Area -->
+                <div class="lg:col-span-7 flex justify-center bg-[#fdfbf7] p-8 rounded-3xl border border-luxury-200">
+                    <div class="w-full max-w-[420px] relative">
+                        ${svgMap}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. ADMISSIONS FORM -->
+    <section id="contacto" class="reveal-element py-24 bg-luxury-100 relative z-10 border-t border-luxury-200/40">
+        <div class="max-w-3xl mx-auto px-4 sm:px-0">
+            <div class="bg-white border border-luxury-200 rounded-[2.5rem] p-8 sm:p-12 shadow-xl space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="text-luxury-600 font-bold text-xs uppercase tracking-widest block">Matrículas Abiertas 2026</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-light text-luxury-950 tracking-tight">Comienza tu Viaje Profesional</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm font-light">Inicia tu inscripción sin costo. Un asesor te enviará detalles de becas.</p>
+                </div>
+
+                <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Nombre completo</label>
+                            <input type="text" required placeholder="Ej. Valeria Montes" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Número de Celular</label>
+                            <input type="tel" required placeholder="Ej. 987654321" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Correo Electrónico</label>
+                            <input type="email" required placeholder="Ej. valeria@correo.com" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Especialidad de Interés</label>
+                            <select id="course-select" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 focus:border-luxury-600 focus:outline-none transition-all">
+                                <option value="manicura">Manicura Profesional</option>
+                                <option value="estilismo">Estilismo y Alta Peluquería</option>
+                                <option value="barberia">Barbería Urbana y Clásica</option>
+                                <option value="colorimetria">Colorimetría Capilar Avanzada</option>
+                                <option value="cejas">Diseño de Cejas & Pestañas</option>
+                                <option value="estetica">Estética Dermatológica Facial</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Comentarios adicionales</label>
+                        <textarea placeholder="Ej. Quisiera saber horarios de los sábados..." class="w-full bg-luxury-50 border border-luxury-200 rounded-xl p-4 h-24 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full h-12 rounded-xl bg-luxury-950 hover:bg-luxury-900 text-white text-xs font-bold uppercase tracking-widest transition-all">Enviar Inscripción Hoy</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. LUXURY FOOTER -->
+    <footer class="bg-luxury-950 text-white py-16 relative z-10 border-t border-luxury-600/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="space-y-4">
+                    <span class="font-serif text-2xl font-bold tracking-widest text-white">ZATU<span class="text-luxury-500">✦</span></span>
+                    <p class="text-slate-400 text-xs font-light max-w-xs leading-relaxed">Formación técnica de nivel internacional y acreditada en el Perú.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold text-luxury-500 uppercase tracking-widest">Información</h4>
+                    <p class="text-slate-400 text-xs font-light">Matrícula: ✦ Exonerada en preventa ✦</p>
+                    <p class="text-slate-400 text-xs font-light">Mensualidades: Desde S/ 290 al mes.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-serif text-sm font-bold text-luxury-500 uppercase tracking-widest">Sedes Oficiales</h4>
+                    <p class="text-slate-400 text-xs font-light">Lima: Av. Primavera 1024, Surco.</p>
+                    <p class="text-slate-400 text-xs font-light">Trujillo: Av. El Golf 450.</p>
+                    <p class="text-slate-400 text-xs font-light">Arequipa: Av. Cayma 204.</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 mt-12 flex flex-col sm:flex-row justify-between text-[10px] text-slate-500 font-light">
+                <p>© 2026 ZATU - Escuela de Estética & Alta Peluquería. Todos los derechos reservados.</p>
+                <p>Brilla con propósito ✦</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Database
+        const courseData = {
+            manicura: {
+                num: "01",
+                title: "Manicura & Nails Art Profesional",
+                category: "Manicura",
+                categoryKey: "manicura",
+                image: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80",
+                duration: "3 Meses",
+                description: "Domina el tallado, esculpido acrílico y esmaltado. Conviértete en manicurista profesional de salón.",
+                prices: { mensualidad: "S/ 350" }
+            },
+            estilismo: {
+                num: "02",
+                title: "Estilismo & Alta Peluquería",
+                category: "Estilismo",
+                categoryKey: "estilismo",
+                image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80",
+                duration: "12 Meses",
+                description: "Carrera integral de cortes, peinados y química capilar. Prepárate para abrir tu propio salón.",
+                prices: { mensualidad: "S/ 380" }
+            },
+            barberia: {
+                num: "03",
+                title: "Barbería Urbana & Corte Clásico",
+                category: "Barbería",
+                categoryKey: "barberia",
+                image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80",
+                duration: "4 Meses",
+                description: "Domina el degradado masculino, perfilado de barba y cortes urbanos con navaja clásica.",
+                prices: { mensualidad: "S/ 320" }
+            },
+            colorimetria: {
+                num: "04",
+                title: "Colorimetría Capilar Avanzada",
+                category: "Colorimetría",
+                categoryKey: "colorimetria",
+                image: "https://images.unsplash.com/photo-1620331789556-992381c62645?auto=format&fit=crop&w=600&q=80",
+                duration: "4 Meses",
+                description: "Domina la formulación química del tinte, decoloración y mechas balayage espectaculares.",
+                prices: { mensualidad: "S/ 390" }
+            },
+            cejas: {
+                num: "05",
+                title: "Diseño de Cejas & Pestañas",
+                category: "Cejas y Pestañas",
+                categoryKey: "cejas",
+                image: "https://images.unsplash.com/photo-1522337060762-d41222a27fec?auto=format&fit=crop&w=600&q=80",
+                duration: "2 Meses",
+                description: "Especialízate en lifting de pestañas, laminado de cejas y extensiones de mirada.",
+                prices: { mensualidad: "S/ 290" }
+            },
+            estetica: {
+                num: "06",
+                title: "Estética Dermatológica Facial",
+                category: "Estética Dermatológica",
+                categoryKey: "estetica",
+                image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80",
+                duration: "6 Meses",
+                description: "Aprende limpieza facial profunda, peelings químicos e introducción a la aparatología facial.",
+                prices: { mensualidad: "S/ 420" }
+            }
+        };
+
+        let currentCategoryFilter = 'all';
+
+        // Render dynamic horizontal course cards
+        function renderCourses(category = 'all', searchQuery = '') {
+            currentCategoryFilter = category;
+            const track = document.getElementById('courses-carousel-track');
+            if (!track) return;
+            
+            let html = '';
+            let count = 0;
+            
+            Object.entries(courseData).forEach(([key, value]) => {
+                if (category !== 'all' && value.categoryKey !== category) return;
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const match = value.title.toLowerCase().includes(q) || value.description.toLowerCase().includes(q);
+                    if (!match) return;
+                }
+                
+                count++;
+                html += `
+                <div class="bg-white rounded-3xl border border-luxury-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row h-auto sm:h-[220px] group">
+                    <div class="w-full sm:w-[200px] h-48 sm:h-full overflow-hidden bg-luxury-100 shrink-0">
+                        <img src="${value.image}" alt="${value.title}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-[9px] font-bold uppercase tracking-wider text-luxury-500">
+                                <span>${value.category}</span>
+                                <span>${value.duration}</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-luxury-950">${value.title}</h3>
+                            <p class="text-luxury-900/60 text-xs font-light line-clamp-2 leading-relaxed">${value.description}</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-luxury-200/50 mt-2 shrink-0">
+                            <div>
+                                <span class="text-[8px] uppercase tracking-widest text-slate-400 block font-bold">Mensualidad</span>
+                                <span class="text-sm font-serif font-bold text-luxury-950">${value.prices.mensualidad}</span>
+                            </div>
+                            <a href="detalle_nuevo.html?curso=${key}" class="px-4 py-2 bg-luxury-950 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-luxury-900 transition-all">Ver Malla</a>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            if (count === 0) {
+                track.innerHTML = `<div class="col-span-2 text-center py-12 text-slate-400 text-xs">No se encontraron cursos que coincidan con tu búsqueda.</div>`;
+            } else {
+                track.innerHTML = html;
+            }
+            
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function handleSearch() {
+            const val = document.getElementById('course-search-input').value;
+            renderCourses(currentCategoryFilter, val);
+        }
+
+        function filterCategory(category, element) {
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.className = 'category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-100 hover:bg-luxury-200 text-luxury-950';
+            });
+            if (element) {
+                element.className = 'category-pill px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all bg-luxury-950 text-white';
+            }
+            const searchInput = document.getElementById('course-search-input');
+            if (searchInput) searchInput.value = '';
+            renderCourses(category);
+        }
+
+        // Sede selection
+        function selectSede(sedeId) {
+            document.querySelectorAll('.sede-card').forEach(card => {
+                card.className = 'sede-card border border-transparent bg-white p-6 rounded-3xl transition-all duration-300 cursor-pointer hover:bg-luxury-100/50';
+            });
+            const activeCard = document.getElementById('card-sede-' + sedeId);
+            if (activeCard) {
+                activeCard.className = 'sede-card border border-luxury-600 bg-luxury-100/50 p-6 rounded-3xl transition-all duration-300 cursor-pointer shadow-sm';
+            }
+
+            // Highlight path in SVG Map
+            const map = document.getElementById('peru-map');
+            if (!map) return;
+            map.querySelectorAll('path').forEach(path => {
+                path.setAttribute('class', 'transition-all duration-300 fill-[#f5f1e9] stroke-[#9b7623]/20 stroke-[1] hover:fill-[#f1ebd9] cursor-pointer');
+            });
+
+            let regionSelector = '';
+            if (sedeId === 'lima') regionSelector = '#PE-LIM, #PE-LMA';
+            else if (sedeId === 'trujillo') regionSelector = '#PE-LAL';
+            else if (sedeId === 'arequipa') regionSelector = '#PE-ARE';
+
+            if (regionSelector) {
+                map.querySelectorAll(regionSelector).forEach(path => {
+                    path.setAttribute('class', 'transition-all duration-300 fill-[#e6dbbf] stroke-[#9b7623] stroke-[2] cursor-pointer');
+                });
+            }
+        }
+
+        // Before/After slider logic
+        function initBeforeAfterSlider() {
+            const slider = document.getElementById('before-after-slider');
+            const beforeContainer = document.getElementById('ba-before-container');
+            const handle = document.getElementById('ba-slider-handle');
+            if (!slider || !beforeContainer || !handle) return;
+
+            let isDragging = false;
+
+            function setPosition(x) {
+                const rect = slider.getBoundingClientRect();
+                let percentage = ((x - rect.left) / rect.width) * 100;
+                if (percentage < 0) percentage = 0;
+                if (percentage > 100) percentage = 100;
+                beforeContainer.style.width = percentage + '%';
+                handle.style.left = percentage + '%';
+            }
+
+            slider.addEventListener('mousedown', (e) => { isDragging = true; setPosition(e.clientX); });
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => { if (isDragging) setPosition(e.clientX); });
+
+            slider.addEventListener('touchstart', (e) => { isDragging = true; setPosition(e.touches[0].clientX); });
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => { if (isDragging) setPosition(e.touches[0].clientX); });
+        }
+
+        // Count stats
+        let countersStarted = false;
+        function startStatCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            document.querySelectorAll('.stat-counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const stepTime = 30;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('es-PE');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('es-PE');
+                    }
+                }, stepTime);
+            });
+        }
+
+        // Form submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('¡Gracias por inscribirte! Un asesor académico de ZATU se contactará contigo por WhatsApp en los próximos 15 minutos.');
+            e.target.reset();
+        }
+
+        // Preselect selection from URL or external links
+        function preselectCourse(val) {
+            const sel = document.getElementById('course-select');
+            if (sel) sel.value = val;
+        }
+
+        // Slide change carousel hero
+        let currentHeroSlide = 0;
+        function changeHeroSlide(index) {
+            const slides = document.querySelectorAll('.hero-section-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            if (slides.length === 0) return;
+
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none', 'absolute');
+                    slide.classList.add('opacity-100', 'z-10', 'relative');
+                    if (dots[i]) dots[i].className = 'hero-dot w-4 h-2 rounded-full bg-luxury-950 transition-all duration-300';
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10', 'relative');
+                    slide.classList.add('opacity-0', 'pointer-events-none', 'absolute');
+                    if (dots[i]) dots[i].className = 'hero-dot w-2 h-2 rounded-full bg-luxury-200 transition-all duration-300';
+                }
+            });
+            currentHeroSlide = index;
+        }
+
+        // Auto slide hero
+        setInterval(() => {
+            let next = (currentHeroSlide + 1) % 3;
+            changeHeroSlide(next);
+        }, 5000);
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Init onload
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCourses('all');
+            initBeforeAfterSlider();
+            selectSede('lima');
+
+            // Scroll reveal animation observer
+            const reveals = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.id === 'beneficios') startStatCounters();
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de la Carrera - ZATU Academia</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',   
+                            100: '#ede9fe',  
+                            200: '#ddd6fe',  
+                            500: '#7c3aed',  // Electric Purple
+                            600: '#6d28d9',  
+                            900: '#0f172a',  
+                            950: '#030712',  
+                            pink: '#db2777', // Hot Pink
+                            pinkHover: '#be185d' 
+                        }
+                    }
+                }
+            }
+        }
+
+        // Form submits (PDP Lead request to WhatsApp)
+        function handlePdpFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('pdp-form-name').value;
+            const phone = document.getElementById('pdp-form-phone').value;
+            const email = document.getElementById('pdp-form-email').value;
+            const data = courseData[currentCourseKey];
+            
+            if (!data) return;
+
+            const message = "Hola ZATU - Escuela de belleza, he registrado mis datos en la web y deseo solicitar información detallada de la carrera de " + data.title + " en Huancayo.\n\n" +
+                            "✦ Nombre: " + name + "\n" +
+                            "✦ Celular: " + phone + "\n" +
+                            "✦ Correo: " + email;
+
+            const url = "https://wa.me/51999999999?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+    
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Infinite Marquee Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Infinite Promotional Marquee Banner -->
+    <div class="bg-brand-500 text-white py-2.5 z-50 relative border-b border-brand-100 overflow-hidden select-none font-sans text-xs">
+        <div class="animate-marquee whitespace-nowrap flex gap-12 font-bold tracking-widest uppercase">
+            <span>✦ 50% de Descuento en tu primera cuota ✦ Cupón activo: ZATU2026 ✦ Licenciado por MINEDU R.M. N° 124-2026-MINEDU ✦ Matrícula totalmente Exonerada esta semana ✦ Clases prácticas presenciales en Huancayo ✦</span>
+            <span>✦ 50% de Descuento en tu primera cuota ✦ Cupón activo: ZATU2026 ✦ Licenciado por MINEDU R.M. N° 124-2026-MINEDU ✦ Matrícula totalmente Exonerada esta semana ✦ Clases prácticas presenciales en Huancayo ✦</span>
+        </div>
+    </div>
+
+    <!-- 1. NAVIGATION HEADER -->
+    <div class="fixed top-9 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 transition-all duration-300" id="navbar-container">
+        <header class="w-full max-w-[1400px] mx-auto bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 h-20 flex items-center justify-between px-6 sm:px-8 rounded-none" id="navbar">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center relative shadow-sm font-sans font-bold text-xl text-brand-500 overflow-visible">
+                    <span class="absolute top-1 left-1.5 text-[8px] text-black font-extrabold">✦</span>
+                    Z
+                </span>
+                <div class="leading-none font-sans text-left font-sans">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-slate-900 font-serif">ZATU</span>
+                    <span class="block text-[8px] text-brand-pink font-bold uppercase tracking-widest mt-0.5 font-sans">Escuela de belleza</span>
+                </div>
+            </a>
+
+            <!-- CTA Admissions Link -->
+            <div class="flex items-center gap-6 font-sans">
+                <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border-2 border-slate-950 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs uppercase tracking-widest transition-all">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-brand-pink"></i>
+                    <span>Volver al Inicio</span>
+                </a>
+            </div>
+        </header>
+    </div>
+
+    <!-- Cinema hero header -->
+    <div class="relative h-[55vh] min-h-[420px] w-full bg-slate-150 overflow-hidden flex items-end pt-36 border-b-2 border-slate-950">
+        <img id="hero-bg-image" src="" alt="Portada de Carrera" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+        
+        <!-- Hero typography labels -->
+        <div class="w-full max-w-[1400px] mx-auto px-6 sm:px-12 pb-12 relative z-10 space-y-3 font-sans">
+            <span id="hero-category" class="inline-block px-3 py-1 rounded-full bg-brand-500/25 border border-brand-500/20 text-[9px] font-extrabold uppercase tracking-widest text-white font-sans">Carrera Profesional</span>
+            <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl font-bold text-white tracking-tight leading-none font-serif">Título de Carrera</h1>
+            <div class="flex items-center gap-4 text-xs font-semibold text-slate-200">
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4 text-brand-pink"></i> Duración: <span id="hero-duration">--</span></span>
+                <span>✦</span>
+                <span class="flex items-center gap-1"><i data-lucide="award" class="w-4 h-4 text-brand-pink"></i> Campus Huancayo</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main grid layout -->
+    <main class="reveal-element w-full max-w-[1400px] mx-auto px-6 sm:px-12 py-16 w-full flex-grow font-sans">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- LEFT COLUMN: TABS SYSTEM -->
+            <div class="lg:col-span-8 space-y-8 font-sans">
+                <!-- Navigation tabs list -->
+                <div class="border-b border-slate-200 flex gap-6 overflow-x-auto pb-px">
+                    <button onclick="switchTab('info')" id="btn-tab-info" class="py-4 border-b-2 border-brand-pink text-slate-900 font-bold uppercase tracking-widest text-xs whitespace-nowrap">Información Carrera</button>
+                    <button onclick="switchTab('malla')" id="btn-tab-malla" class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-900 uppercase tracking-widest text-xs whitespace-nowrap">Malla Curricular</button>
+                    <button onclick="switchTab('inversion')" id="btn-tab-inversion" class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-900 uppercase tracking-widest text-xs whitespace-nowrap">Matrícula & Precios</button>
+                    <button onclick="switchTab('docentes')" id="btn-tab-docentes" class="py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-900 uppercase tracking-widest text-xs whitespace-nowrap">Docentes & Expertas</button>
+                </div>
+
+                <!-- Tabs container -->
+                <div id="tabs-content-container">
+                    
+                    <!-- Tab 1: Info -->
+                    <div id="tab-info" class="space-y-8 font-sans">
+                        <div class="space-y-4">
+                            <h3 class="font-serif text-2xl font-light text-slate-900">Presentación del Programa</h3>
+                            <p id="detail-desc" class="text-slate-655 font-light text-sm leading-relaxed">Detalles...</p>
+                        </div>
+                        <div class="space-y-4 pt-6 border-t border-slate-200">
+                            <h3 class="font-serif text-2xl font-light text-slate-900 font-serif">Perfil de Egresada</h3>
+                            <p id="detail-profile" class="text-slate-655 font-light text-sm leading-relaxed">Perfil...</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Malla -->
+                    <div id="tab-malla" class="hidden space-y-6">
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-2xl font-light text-slate-900 font-serif">Estructura de la Malla Modular</h3>
+                            <p class="text-slate-500 text-xs font-light">Explora las unidades de aprendizaje modulares de la carrera.</p>
+                        </div>
+                        <div id="malla-container" class="space-y-3 pt-4 font-sans">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Inversión -->
+                    <div id="tab-inversion" class="hidden space-y-8 font-sans font-sans">
+                        <div class="space-y-6">
+                            <h3 class="font-serif text-2xl font-light text-slate-900">Planes de Inversión</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-slate-50 rounded-none border-2 border-slate-950 p-8 shadow-[4px_4px_0px_0px_#7c3aed] space-y-4">
+                                    <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500 block">Modular Regular</span>
+                                    <h4 class="font-serif text-xl font-bold text-slate-900">Mensualidad Fija</h4>
+                                    <div class="pt-4 border-t border-slate-200 space-y-2">
+                                        <div class="flex justify-between text-xs text-slate-600"><span>Matrícula:</span> <span id="price-mat" class="font-bold text-slate-700">--</span></div>
+                                        <div class="flex justify-between text-xs text-slate-600"><span>Mensualidad:</span> <span id="price-men" class="text-lg font-bold text-brand-pink">--</span></div>
+                                    </div>
+                                </div>
+                                <div class="bg-brand-50 border-2 border-slate-950 rounded-none p-8 shadow-[4px_4px_0px_0px_#db2777] space-y-4">
+                                    <span class="text-[9px] font-bold uppercase tracking-widest text-brand-600 block">Pago Contado</span>
+                                    <h4 class="font-serif text-xl font-bold text-slate-900 font-serif">Promoción Única</h4>
+                                    <div class="pt-4 border-t border-slate-200 space-y-2 font-sans font-sans font-sans">
+                                        <div class="flex justify-between text-xs text-slate-655"><span>Matrícula:</span> <span class="font-bold text-green-600 font-sans">Exonerada</span></div>
+                                        <div class="flex justify-between text-xs text-slate-655"><span>Inversión total:</span> <span id="price-com" class="text-lg font-bold text-slate-900">--</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-8 border-t border-slate-200">
+                            <h3 class="font-serif text-2xl font-light text-slate-900 font-serif">Horarios Habilitados</h3>
+                            <div class="bg-slate-50 p-6 border-2 border-slate-950 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                                <ul id="schedules-list" class="divide-y divide-slate-200 space-y-1">
+                                    <!-- Schedules loaded dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Docentes -->
+                    <div id="tab-docentes" class="hidden space-y-6">
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-2xl font-light text-slate-900">Docentes & Instructoras Lideres</h3>
+                            <p class="text-slate-500 text-xs font-light">Aprende de manera 100% práctica de la mano de profesionales reconocidas en el rubro.</p>
+                        </div>
+                        <div id="docentes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-sans">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: ADMISSIONS BOOKING PANEL (Interactive Info Form) -->
+            <div class="lg:col-span-4 lg:sticky lg:top-28 z-20">
+                <div class="bg-white border-2 border-slate-950 p-8 shadow-[8px_8px_0px_0px_#db2777] space-y-6 rounded-none">
+                    <div class="space-y-1">
+                        <span class="text-brand-pink font-bold text-[9px] uppercase tracking-widest block font-sans">Matrículas Abiertas</span>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900">Solicitar Información</h3>
+                        <p class="text-slate-500 text-[10px] font-light leading-relaxed font-sans">Déjanos tus datos para agendar una asesoría de cuotas y horarios en Huancayo.</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 space-y-4">
+                        <div class="flex justify-between items-center bg-slate-50 p-3.5 border-2 border-slate-950 rounded-none">
+                            <div class="leading-none text-left font-sans">
+                                <span class="text-[8px] text-slate-500 uppercase tracking-widest block font-bold">Mensualidad Fija</span>
+                                <span id="pdp-mensualidad" class="text-base font-serif font-bold text-brand-pink">--</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-brand-pink/15 text-brand-pink text-[9px] font-extrabold font-sans">50% OFF ACTIVO</span>
+                        </div>
+                        
+                        <!-- Information Request Form -->
+                        <form onsubmit="handlePdpFormSubmit(event)" class="space-y-3 font-sans text-slate-900">
+                            <input type="text" id="pdp-form-name" required placeholder="Nombre y Apellidos" class="w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                            <input type="tel" id="pdp-form-phone" required placeholder="Número Celular (999 999 999)" class="w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                            <input type="email" id="pdp-form-email" required placeholder="Correo Electrónico" class="w-full h-11 bg-slate-50 border-2 border-slate-950 rounded-none px-4 text-xs placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-0 transition-all">
+                            
+                            <button type="submit" class="w-full h-12 bg-brand-500 hover:bg-brand-600 text-white border-2 border-slate-950 text-xs font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4 text-white"></i>
+                                <span>ENVIAR SOLICITUD</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-white py-8 border-t-2 border-slate-950 text-center text-xs font-light font-sans">
+        <p>© 2026 ZATU - Escuela de belleza. Central: Jr. Huancas N° 750, Huancayo. Tel: 999 999 999. Brilla con propósito ✦</p>
+    </footer>
+
+    <!-- INTERACTIVE DETAILS SCRIPTS -->
+    <script>
+        const courseData = {
+            manicura: {
+                docentes: [
+                    { name: "Esther Ruiz", role: "Directora de Nails Art", desc: "Ganadora del Campeonato Sudamericano de Manicura Artística 2024. Especialista en escultura 3D y Rubber.", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Sofía Gómez", role: "Especialista en Estructuras", desc: "Certificación internacional en Moldes Dual y Polygel comercial. 6 años de experiencia en salones premium.", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Manicura & Nails Art Profesional",
+                category: "Manicura",
+                image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80",
+                duration: "3 Meses",
+                description: "Domina el esculpido acrílico, nivelación rubber, polygel y las últimas tendencias mundiales en Nail Art de salón.",
+                profile: "Estarás totalmente lista para realizar esculpidos técnicos de precisión en cualquier salón de alta gama.",
+                malla: [
+                    { title: "Módulo 1: Confección de Esculpidas", topics: ["Preparación química del plato ungueal", "Sanitización y corte de cutícula", "Esmaltado semipermanente monocolor"] },
+                    { title: "Módulo 2: Diseños Nails Art de Salón", topics: ["Polygel con moldes dual", "Estructuración de acrílico técnico"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 350", pagoCompleto: "S/ 1,000" },
+                schedules: ["Lunes y Miércoles: 9:00 AM a 12:00 PM", "Sábados Intensivos: 9:00 AM a 1:00 PM"]
+            },
+            estilismo: {
+                docentes: [
+                    { name: "Sandra Ortiz", role: "Master Hair Stylist", desc: "Estudios avanzados de peluquería en Buenos Aires. Experta en diseño de corte y visajismo facial.", img: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Valeria Vargas", role: "Especialista en Tricología", desc: "Técnica certificada en tratamientos capilares orgánicos, alisados y salud del cuero cabelludo.", img: "https://images.unsplash.com/photo-1594744803329-e58b31de215f?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Estilismo & Alta Peluquería",
+                category: "Estilismo",
+                image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+                duration: "12 Meses",
+                description: "Carrera integral de cortes comerciales, peinados, peinados de novia y bases de química capilar.",
+                profile: "Capacitada para liderar equipos técnicos en cadenas de salones de belleza o abrir tu propio salón.",
+                malla: [
+                    { title: "Módulo 1: Geometría del Corte Femenino", topics: ["Corte en líneas rectas y graduaciones", "Peinado comercial y volumen", "Higiene y diagnóstico capilar"] }
+                ],
+                prices: { matricula: "S/ 50", mensualidad: "S/ 380", pagoCompleto: "S/ 4,000" },
+                schedules: ["Martes y Jueves: 3:00 PM a 6:00 PM", "Domingos Intensivos: 9:00 AM a 2:00 PM"]
+            },
+            barberia: {
+                docentes: [
+                    { name: "Marcos Delgado", role: "Barber Master & Educator", desc: "Fundador de Urban Cut Academy. Experto en Skin Fade, afeitado a navaja clásica y perfilado urbano.", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Enzo Rossi", role: "Clipper Technician", desc: "Especialista en geometría masculina y freestyle designs. 5 años trabajando en las barberías top de Junín.", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Barbería Urbana & Corte Clásico",
+                category: "Barbería",
+                image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80",
+                duration: "4 Meses",
+                description: "Domina el clipper fade masculino, perfilado de cejas, diseño de barba y rituales clásicos a navaja.",
+                profile: "Capacitada para integrar las cadenas masculinas más cotizadas o abrir tu propia barber shop.",
+                malla: [
+                    { title: "Módulo 1: Afeitado & Clipper Fade", topics: ["Degradados (Skin Fade y Mid Fade)", "Perfilado con toalla caliente y navaja de precisión"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 320", pagoCompleto: "S/ 1,100" },
+                schedules: ["Miércoles y Viernes: 6:00 PM a 9:00 PM"]
+            },
+            colorimetria: {
+                docentes: [
+                    { name: "Dra. Laura Montes", role: "Colorimetrista Química", desc: "Química cosmetóloga especialista en tinturas técnicas, decoloraciones extremas y salud capilar.", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Brenda Rojas", role: "Balayage Master", desc: "Estilista oficial de desfiles de moda nacionales. Especialista en mechas de alta definición y baby lights.", img: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Colorimetría Capilar Avanzada",
+                category: "Colorimetría",
+                image: "https://images.unsplash.com/photo-1605497746444-17dfd3d75085?auto=format&fit=crop&w=1200&q=80",
+                duration: "4 Meses",
+                description: "Domina la formulación química del tinte, decoloración por etapas, mechas platinadas y balayage cardado.",
+                profile: "Estarás lista para realizar mechas balayage espectaculares, corregir tonos no deseados y formular químicamente tintes de forma segura.",
+                malla: [
+                    { title: "Módulo 1: Leyes del Color y Tintura", topics: ["Leyes del color, círculo cromático y de decape", "Matizaciones en alturas frías"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 390", pagoCompleto: "S/ 1,400" },
+                schedules: ["Sábados Intensivos: 9:00 AM a 1:00 PM"]
+            },
+            cejas: {
+                docentes: [
+                    { name: "Camila Mendoza", role: "Diseñadora de Mirada", desc: "Especialista en visajismo de cejas con hilo hindú y micropigmentación soft tap.", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Andrea López", role: "Master Lashist", desc: "Certificada en volumen ruso e híbridas. Experta en curvaturas y corrección visual del ojo.", img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Diseño de Cejas & Pestañas",
+                category: "Cejas y Pestañas",
+                image: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1200&q=80",
+                duration: "2 Meses",
+                description: "Especialízate en las técnicas de mirada de mayor rentabilidad rápida: depilación hindú, lifting y volumen ruso.",
+                profile: "Estarás lista para ofrecer servicios rápidos y altamente rentables de extensiones de pestañas y sombreado con Henna.",
+                malla: [
+                    { title: "Módulo 1: Visajismo & Depilación Hindú", topics: ["Visajismo proporcional con calibrador", "Perfilado de precisión con hilo hindú y henna", "Lifting y teñido de pestañas naturales"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 290", pagoCompleto: "S/ 500" },
+                schedules: ["Miércoles y Viernes: 6:00 PM a 9:00 PM"]
+            },
+            estetica: {
+                docentes: [
+                    { name: "Dra. Lucía Soler", role: "Cosmiatra Clínica", desc: "Especialista en rejuvenecimiento facial sin cirugía y protocolos clínicos de peeling químico.", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" },
+                    { name: "Paula Benítez", role: "Dermocosmiatra", desc: "Especialista en aparatología estética de vanguardia: punta de diamante, peeling ultrasónico y alta frecuencia.", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80" }
+                ],
+                title: "Estética Dermatológica Facial",
+                category: "Estética Dermatológica",
+                image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80",
+                duration: "6 Meses",
+                description: "Aprende el diagnóstico de la piel del rostro, protocolos de limpieza profunda, peelings químicos y aparatología facial.",
+                profile: "Serás cosmetóloga certificada para laborar en centros de estética de renombre o lanzar tu propia cabina facial.",
+                malla: [
+                    { title: "Módulo 1: Anatomía Facial & Extracción", topics: ["Higiene facial, desmaquillado y vaporizador", "Peeling Ultrasónico y Alta Frecuencia en cabina"] }
+                ],
+                prices: { matricula: "S/ 50", mensualidad: "S/ 420", pagoCompleto: "S/ 2,200" },
+                schedules: ["Lunes y Miércoles: 6:00 PM a 9:00 PM"]
+            }
+        };
+
+        let currentCourseKey = 'manicura';
+
+        function loadCourse(courseKey) {
+            currentCourseKey = courseKey;
+            const data = courseData[courseKey];
+            if (!data) return;
+
+            document.getElementById('hero-bg-image').src = data.image;
+            document.getElementById('hero-category').textContent = data.category;
+            document.getElementById('hero-title').textContent = data.title;
+            document.getElementById('hero-duration').textContent = data.duration;
+            document.getElementById('detail-desc').textContent = data.description;
+            document.getElementById('detail-profile').textContent = data.profile;
+            document.getElementById('pdp-mensualidad').textContent = data.prices.mensualidad + " / mes";
+
+            // Load Malla Modules
+            const container = document.getElementById('malla-container');
+            container.innerHTML = '';
+            data.malla.forEach((mod, idx) => {
+                const item = document.createElement('div');
+                item.className = 'bg-slate-50 border-2 border-slate-950 rounded-none p-6 space-y-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]';
+                item.innerHTML = `
+                    <h4 class="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-brand-pink">✦</span> &nbsp;${mod.title}
+                    </h4>
+                    <ul class="list-disc list-inside text-xs text-slate-550 font-light space-y-1">
+                        ${mod.topics.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                `;
+                container.appendChild(item);
+            });
+
+            // Prices
+            document.getElementById('price-mat').textContent = data.prices.matricula;
+            document.getElementById('price-men').textContent = data.prices.mensualidad;
+            document.getElementById('price-com').textContent = data.prices.pagoCompleto;
+
+            // Schedules
+            const list = document.getElementById('schedules-list');
+            list.innerHTML = '';
+            data.schedules.forEach(sch => {
+                const li = document.createElement('li');
+                li.className = 'py-3 text-xs text-slate-655 flex items-center gap-2 border-b border-slate-100';
+                li.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-brand-pink"></i> ${sch}`;
+                list.appendChild(li);
+            });
+
+            // Load Docentes / Instructors
+            const docentesContainer = document.getElementById('docentes-container');
+            docentesContainer.innerHTML = '';
+            if (data.docentes) {
+                data.docentes.forEach(doc => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border-2 border-slate-950 p-6 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col sm:flex-row gap-4 items-center';
+                    card.innerHTML = `
+                        <img src="${doc.img}" onerror="handleImgErr(this, 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80')" alt="${doc.name}" class="w-16 h-16 rounded-full object-cover border-2 border-slate-950 shrink-0">
+                        <div class="text-center sm:text-left space-y-1">
+                            <h4 class="font-sans font-bold text-sm text-slate-900 leading-none">${doc.name}</h4>
+                            <span class="text-[9px] font-extrabold uppercase tracking-widest text-brand-pink block">${doc.role}</span>
+                            <p class="text-[10px] text-slate-500 font-light leading-relaxed mt-1 font-sans">${doc.desc}</p>
+                        </div>
+                    `;
+                    docentesContainer.appendChild(card);
+                });
+            }
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Image error fallback helper
+        function handleImgErr(img, fallbackUrl) {
+            img.onerror = null;
+            img.src = fallbackUrl;
+        }
+
+        // Direct WhatsApp Admissions CTA
+        function requestInfoWhatsapp() {
+            const data = courseData[currentCourseKey];
+            if (!data) return;
+            const message = "Hola ZATU - Escuela de belleza, deseo solicitar información sobre el plan de estudios, pensiones y cupos para la carrera de " + data.title + " en Huancayo.";
+            const url = "https://wa.me/51999999999?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+
+        function switchTab(tabId) {
+            ['info', 'malla', 'inversion', 'docentes'].forEach(id => {
+                const el = document.getElementById('tab-' + id);
+                const btn = document.getElementById('btn-tab-' + id);
+                if (el) el.classList.add('hidden');
+                if (btn) btn.className = 'py-4 border-b-2 border-transparent text-slate-500 hover:text-slate-900 uppercase tracking-widest text-xs whitespace-nowrap';
+            });
+            const activeEl = document.getElementById('tab-' + tabId);
+            const activeBtn = document.getElementById('btn-tab-' + tabId);
+            if (activeEl) activeEl.classList.remove('hidden');
+            if (activeBtn) activeBtn.className = 'py-4 border-b-2 border-brand-pink text-slate-900 font-bold uppercase tracking-widest text-xs whitespace-nowrap';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseKey = urlParams.get('curso') || 'manicura';
+            loadCourse(courseKey);
+
+            // Scroll reveal animation observer
+            const reveals = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

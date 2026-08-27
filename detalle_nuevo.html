@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Curso - ZATU Academia</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            50: '#fdfbf7',   // Ivory Cream Base background
+                            100: '#f6f1e9',  // Soft Warm Stone
+                            200: '#e6dbbf',  // Pale Warm Gold
+                            500: '#c5a880',  // Muted Gold
+                            600: '#9b7623',  // Deep Luxury Gold
+                            900: '#3c3024',  // Warm Charcoal Brown
+                            950: '#1a1510',  // Absolute Dark Charcoal
+                            accent: '#5a1027' // Luxury Burgundy
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-luxury-50 text-luxury-950 font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header / Hero section in details -->
+    <div class="relative h-[55vh] min-h-[380px] w-full bg-luxury-950 overflow-hidden flex items-end">
+        <img id="hero-bg-image" src="" alt="Portada de Curso" class="absolute inset-0 w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-t from-luxury-950 via-luxury-950/20 to-transparent"></div>
+        
+        <!-- Navbar controls overlay -->
+        <div class="absolute top-0 left-0 right-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <div class="flex items-center justify-between">
+                <a href="index_nuevo.html" class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-luxury-950 font-bold text-lg shadow-sm relative">
+                        <span class="absolute -top-1.5 -left-1 text-[11px] text-luxury-600 font-extrabold">✦</span>
+                        Z
+                    </span>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white">ZATU<span class="text-luxury-600">✦</span></span>
+                </a>
+                
+                <a href="index_nuevo.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-bold text-xs uppercase tracking-widest transition-all backdrop-blur-sm">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Volver al Inicio</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Float headings -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full relative z-10 space-y-3">
+            <span id="hero-category" class="inline-block px-3 py-1 rounded-full bg-luxury-600/35 border border-luxury-500/20 text-[9px] font-extrabold uppercase tracking-widest text-luxury-200">Categoría</span>
+            <h1 id="hero-title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-none">Título del Curso</h1>
+            <div class="flex items-center gap-4 text-xs font-semibold text-luxury-200">
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4 text-luxury-600"></i> Duración: <span id="hero-duration">--</span></span>
+                <span>✦</span>
+                <span class="flex items-center gap-1"><i data-lucide="award" class="w-4 h-4 text-luxury-600"></i> Certificado Oficial Minedu</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details content area -->
+    <main class="reveal-element max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- LEFT COLUMN - TABS & INFORMATIONS -->
+            <div class="lg:col-span-8 space-y-8">
+                <!-- Tabs navigation bar -->
+                <div class="border-b border-luxury-200 flex gap-6 overflow-x-auto pb-px">
+                    <button onclick="switchTab('info')" id="btn-tab-info" class="py-4 border-b-2 border-luxury-600 text-luxury-950 font-bold uppercase tracking-widest text-xs whitespace-nowrap">Información General</button>
+                    <button onclick="switchTab('malla')" id="btn-tab-malla" class="py-4 border-b-2 border-transparent text-luxury-900/50 hover:text-luxury-950 uppercase tracking-widest text-xs whitespace-nowrap">Plan de Malla</button>
+                    <button onclick="switchTab('inversion')" id="btn-tab-inversion" class="py-4 border-b-2 border-transparent text-luxury-900/50 hover:text-luxury-950 uppercase tracking-widest text-xs whitespace-nowrap">Inversión & Horarios</button>
+                </div>
+
+                <!-- TAB CONTENTS -->
+                <div id="tabs-content-container">
+                    
+                    <!-- Tab 1: Info -->
+                    <div id="tab-info" class="space-y-8">
+                        <div class="space-y-4">
+                            <h3 class="font-serif text-2xl font-light text-luxury-950">Presentación del Programa</h3>
+                            <p id="detail-desc" class="text-luxury-900/80 font-light text-sm leading-relaxed">Descripción del curso...</p>
+                        </div>
+                        <div class="space-y-4 pt-6 border-t border-luxury-200/50">
+                            <h3 class="font-serif text-2xl font-light text-luxury-950">Perfil del Egresado</h3>
+                            <p id="detail-profile" class="text-luxury-900/80 font-light text-sm leading-relaxed">Perfil del egresado...</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Malla -->
+                    <div id="tab-malla" class="hidden space-y-6">
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-2xl font-light text-luxury-950">Estructura Modular</h3>
+                            <p class="text-slate-500 text-xs font-light">Despliega cada módulo para ver los temas principales de capacitación.</p>
+                        </div>
+                        <div id="malla-container" class="space-y-3 pt-4">
+                            <!-- Modules injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Inversión -->
+                    <div id="tab-inversion" class="hidden space-y-8">
+                        <div class="space-y-6">
+                            <h3 class="font-serif text-2xl font-light text-luxury-950">Planes de Financiamiento</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-white rounded-3xl p-8 border border-luxury-200 shadow-sm space-y-4">
+                                    <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400 block">Plan Mensual</span>
+                                    <h4 class="font-serif text-xl font-bold text-luxury-950">Mensualidad Regular</h4>
+                                    <div class="pt-4 border-t border-luxury-100 space-y-2">
+                                        <div class="flex justify-between text-xs text-luxury-900/70"><span>Matrícula:</span> <span id="price-mat" class="font-bold text-luxury-950">--</span></div>
+                                        <div class="flex justify-between text-xs text-luxury-900/70"><span>Mensualidad:</span> <span id="price-men" class="text-lg font-bold text-luxury-950">--</span></div>
+                                    </div>
+                                </div>
+                                <div class="bg-luxury-100 rounded-3xl p-8 border border-luxury-200 shadow-sm space-y-4">
+                                    <span class="text-[9px] font-bold uppercase tracking-widest text-luxury-600 block">Pago Contado</span>
+                                    <h4 class="font-serif text-xl font-bold text-luxury-950">Promoción Única</h4>
+                                    <div class="pt-4 border-t border-luxury-200 space-y-2">
+                                        <div class="flex justify-between text-xs text-luxury-900/70"><span>Matrícula:</span> <span class="font-bold text-luxury-600">Exonerada</span></div>
+                                        <div class="flex justify-between text-xs text-luxury-900/70"><span>Inversión total:</span> <span id="price-com" class="text-lg font-bold text-luxury-950">--</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-8 border-t border-luxury-200/50">
+                            <h3 class="font-serif text-2xl font-light text-luxury-950">Horarios de Sede</h3>
+                            <div class="bg-white p-6 rounded-3xl border border-luxury-200 shadow-sm">
+                                <ul id="schedules-list" class="divide-y divide-luxury-100 space-y-1">
+                                    <!-- Schedules injected dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - BOOKING FORM -->
+            <div class="lg:col-span-4 lg:sticky lg:top-28 z-20">
+                <div class="bg-white rounded-[2rem] p-8 shadow-xl border border-luxury-200 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-luxury-600 block">Matrículas Abiertas</span>
+                        <h3 class="font-serif text-2xl font-light text-luxury-950">Reserva tu Cupo</h3>
+                        <p class="text-slate-500 text-xs font-light leading-relaxed">Completa tus datos para agendar una llamada con una asesora académica.</p>
+                    </div>
+
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="space-y-1">
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Nombre completo</label>
+                            <input type="text" required placeholder="Ej. Alejandra Valdivia" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Celular de Contacto</label>
+                            <input type="tel" required placeholder="Ej. 987654321" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Correo Electrónico</label>
+                            <input type="email" required placeholder="Ej. alejandra@correo.com" class="w-full bg-luxury-50 border border-luxury-200 rounded-xl px-4 h-12 text-sm text-luxury-950 placeholder-luxury-900/40 focus:border-luxury-600 focus:outline-none transition-all">
+                        </div>
+                        <button type="submit" class="w-full h-12 rounded-xl bg-luxury-950 hover:bg-luxury-900 text-white text-xs font-bold uppercase tracking-widest transition-all">Reservar Inscripción</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple footer -->
+    <footer class="bg-luxury-950 text-white py-8 border-t border-luxury-600/20 text-center text-xs font-light">
+        <p>© 2026 ZATU - Escuela de Estética & Alta Peluquería. Brilla con propósito ✦</p>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Database
+        const courseData = {
+            manicura: {
+                title: "Manicura & Nails Art Profesional",
+                category: "Manicura",
+                image: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1200&q=80",
+                duration: "3 Meses",
+                description: "Domina el tallado, esculpido acrílico y esmaltado. Conviértete en manicurista profesional de salón.",
+                profile: "Estarás capacitada para realizar esculpidos acrílicos de última generación y diseños avanzados de Nail Art.",
+                malla: [
+                    { title: "Módulo 1: Manicura Básica & Esmaltado", topics: ["Preparación química de la uña natural", "Remoción de cutícula de manera segura", "Esmaltado semipermanente monocolor"] },
+                    { title: "Módulo 2: Esculpido y Polygel", topics: ["Uso correcto de formas de esculpido y tips", "Técnicas de esculpido con acrílico y polygel", "Nivelación rubber de precisión"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 350", pagoCompleto: "S/ 1,000" },
+                schedules: ["Lunes y Miércoles: 9:00 AM a 12:00 PM", "Sábados Intensivos: 9:00 AM a 1:00 PM"]
+            },
+            estilismo: {
+                title: "Estilismo & Alta Peluquería",
+                category: "Estilismo",
+                image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80",
+                duration: "12 Meses",
+                description: "Carrera integral de cortes, peinados y química capilar. Prepárate para abrir tu propio salón.",
+                profile: "Estarás lista para ser estilista líder en salones internacionales, manejando técnicas avanzadas de tijera y diseño capilar.",
+                malla: [
+                    { title: "Módulo 1: Cortes Básicos & Peinado", topics: ["Geometría del corte: líneas y gradaciones", "Peinado de salón, cepillado y texturas", "Servicio al cliente y diagnóstico capilar"] }
+                ],
+                prices: { matricula: "S/ 50", mensualidad: "S/ 380", pagoCompleto: "S/ 4,000" },
+                schedules: ["Martes y Jueves: 3:00 PM a 6:00 PM", "Domingos Intensivos: 9:00 AM a 2:00 PM"]
+            },
+            barberia: {
+                title: "Barbería Urbana & Corte Clásico",
+                category: "Barbería",
+                image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80",
+                duration: "4 Meses",
+                description: "Domina el degradado masculino, perfilado de barba y cortes urbanos con navaja clásica.",
+                profile: "Podrás abrir tu propia barbería urbana o integrar las cadenas masculinas más cotizadas.",
+                malla: [
+                    { title: "Módulo 1: Degradados & Afeitado", topics: ["Clipper Fade, Skin Fade y cortes clásicos", "Perfilado de barba con toalla caliente y navaja"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 320", pagoCompleto: "S/ 1,100" },
+                schedules: ["Miércoles y Viernes: 6:00 PM a 9:00 PM"]
+            },
+            colorimetria: {
+                title: "Colorimetría Capilar Avanzada",
+                category: "Colorimetría",
+                image: "https://images.unsplash.com/photo-1620331789556-992381c62645?auto=format&fit=crop&w=1200&q=80",
+                duration: "4 Meses",
+                description: "Domina la formulación química del tinte, decoloración y mechas balayage espectaculares.",
+                profile: "Serás una experta colorista capaz de corregir tonos complejos y realizar matices platinados.",
+                malla: [
+                    { title: "Módulo 1: Leyes del Color", topics: ["Círculo cromático, neutralización y reflejos", "Decoloración por etapas y cuidado capilar"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 390", pagoCompleto: "S/ 1,400" },
+                schedules: ["Sábados Intensivos: 9:00 AM a 1:00 PM"]
+            },
+            cejas: {
+                title: "Diseño de Cejas & Pestañas",
+                category: "Cejas y Pestañas",
+                image: "https://images.unsplash.com/photo-1522337060762-d41222a27fec?auto=format&fit=crop&w=1200&q=80",
+                duration: "2 Meses",
+                description: "Especialízate en lifting de pestañas, laminado de cejas y extensiones de mirada.",
+                profile: "Estarás lista para ofrecer servicios rápidos y de alta rentabilidad de depilación hindú y lifting.",
+                malla: [
+                    { title: "Módulo 1: Cejas & Mirada", topics: ["Laminado de cejas rebeldes y diseño con henna", "Lifting de pestañas naturales y tinte"] }
+                ],
+                prices: { matricula: "Gratis (Exonerada)", mensualidad: "S/ 290", pagoCompleto: "S/ 500" },
+                schedules: ["Miércoles y Viernes: 6:00 PM a 9:00 PM"]
+            },
+            estetica: {
+                title: "Estética Dermatológica Facial",
+                category: "Estética Dermatológica",
+                image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80",
+                duration: "6 Meses",
+                description: "Aprende limpieza facial profunda, peelings químicos e introducción a la aparatología facial.",
+                profile: "Serás cosmetóloga calificada para trabajar en spas médicos y centros de rejuvenecimiento facial.",
+                malla: [
+                    { title: "Módulo 1: Anatomía de la Piel & Limpieza", topics: ["Higiene facial profunda, exfoliación y vapores", "Aparatología: Peeling ultrasónico y Alta Frecuencia"] }
+                ],
+                prices: { matricula: "S/ 50", mensualidad: "S/ 420", pagoCompleto: "S/ 2,200" },
+                schedules: ["Lunes y Miércoles: 6:00 PM a 9:00 PM"]
+            }
+        };
+
+        function loadCourse(courseKey) {
+            const data = courseData[courseKey];
+            if (!data) return;
+
+            document.getElementById('hero-bg-image').src = data.image;
+            document.getElementById('hero-category').textContent = data.category;
+            document.getElementById('hero-title').textContent = data.title;
+            document.getElementById('hero-duration').textContent = data.duration;
+            document.getElementById('detail-desc').textContent = data.description;
+            document.getElementById('detail-profile').textContent = data.profile;
+
+            // Load Malla Curricular Modules
+            const container = document.getElementById('malla-container');
+            container.innerHTML = '';
+            data.malla.forEach((mod, idx) => {
+                const item = document.createElement('div');
+                item.className = 'bg-white border border-luxury-200 rounded-2xl overflow-hidden p-5 space-y-2';
+                item.innerHTML = `
+                    <h4 class="font-serif text-lg font-bold text-luxury-950 flex items-center gap-2">
+                        <span class="text-luxury-600">✦</span> ${mod.title}
+                    </h4>
+                    <ul class="list-disc list-inside text-xs text-slate-500 font-light space-y-1">
+                        ${mod.topics.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                `;
+                container.appendChild(item);
+            });
+
+            // Prices
+            document.getElementById('price-mat').textContent = data.prices.matricula;
+            document.getElementById('price-men').textContent = data.prices.mensualidad;
+            document.getElementById('price-com').textContent = data.prices.pagoCompleto;
+
+            // Schedules
+            const list = document.getElementById('schedules-list');
+            list.innerHTML = '';
+            data.schedules.forEach(sch => {
+                const li = document.createElement('li');
+                li.className = 'py-3 text-xs text-luxury-900/80 flex items-center gap-2';
+                li.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-luxury-600"></i> ${sch}`;
+                list.appendChild(li);
+            });
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function switchTab(tabId) {
+            ['info', 'malla', 'inversion'].forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+                document.getElementById('btn-tab-' + id).className = 'py-4 border-b-2 border-transparent text-luxury-900/50 hover:text-luxury-950 uppercase tracking-widest text-xs whitespace-nowrap';
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('btn-tab-' + tabId).className = 'py-4 border-b-2 border-luxury-600 text-luxury-950 font-bold uppercase tracking-widest text-xs whitespace-nowrap';
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('¡Matrícula agendada! Un asesor académico te enviará la información por WhatsApp.');
+            e.target.reset();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseKey = urlParams.get('curso') || 'manicura';
+            loadCourse(courseKey);
+
+            // Scroll reveal animation observer
+            const reveals = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
